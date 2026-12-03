@@ -19,6 +19,16 @@ interface Message {
   tag: string;
 }
 
+/** The payload shape the Angular service worker shows, and opens `url` on tap. */
+export function toNgsw(msg: Message) {
+  return {
+    notification: {
+      title: msg.title, body: msg.body, tag: msg.tag, icon: '/icons/icon-192.png', badge: '/icons/badge-72.png',
+      data: { onActionClick: { default: { operation: 'navigateLastFocusedOrOpen', url: msg.url } } },
+    },
+  };
+}
+
 /** Current Asia/Dhaka time as "HH:MM". */
 export function dhakaClock(now = new Date()): string {
   const t = new Date(now.getTime() + DHAKA_OFFSET_MINUTES * 60_000);
@@ -62,7 +72,7 @@ export class PushService {
   private async send(sub: typeof pushSubscriptions.$inferSelect, msg: Message): Promise<void> {
     if (!this.configured) return;
     try {
-      await webpush.sendNotification({ endpoint: sub.endpoint, keys: { p256dh: sub.p256dh, auth: sub.auth } }, JSON.stringify(msg), { TTL: 6 * 3600 });
+      await webpush.sendNotification({ endpoint: sub.endpoint, keys: { p256dh: sub.p256dh, auth: sub.auth } }, JSON.stringify(toNgsw(msg)), { TTL: 6 * 3600 });
       await this.dbs.db.update(pushSubscriptions).set({ lastSentAt: new Date().toISOString() }).where(eq(pushSubscriptions.id, sub.id));
     } catch (e) {
       const status = (e as { statusCode?: number }).statusCode;

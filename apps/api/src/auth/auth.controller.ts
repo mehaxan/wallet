@@ -74,7 +74,11 @@ export class AuthController {
   @Get('me')
   async me(@Req() req: AuthedRequest) {
     if (!req.auth) return { signedIn: false };
-    if (req.auth.stage === 'password') return { signedIn: false, stage: 'second_factor' };
+    if (req.auth.stage === 'password') {
+      // Mid sign-in: either enter a code, or (new or reset account) add an authenticator first.
+      const me = await this.auth.me(req.auth);
+      return { signedIn: false, stage: me.user.totpEnrolled ? 'second_factor' : 'enroll' };
+    }
     return { signedIn: true, ...(await this.auth.me(req.auth)) };
   }
 
