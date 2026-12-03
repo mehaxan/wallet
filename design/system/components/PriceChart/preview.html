@@ -1,0 +1,12 @@
+<!-- @dsCard group="Products" height=210 -->
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><title>PriceChart — preview</title></head>
+<body>
+<div id="root"></div>
+<script>
+  var W = window.Wallet, h = React.createElement;
+  ReactDOM.createRoot(document.getElementById('root')).render(h('div',{style:{maxWidth:'360px',padding:'16px'}},h(W.PriceChart,{name:'Miniket rice',unit:'kg',points:[{label:'Jul',value:74},{label:'Aug',value:76},{label:'Sep',value:78},{label:'Sep',value:78},{label:'Oct',value:77},{label:'Nov',value:78},{label:'Dec',value:82}]})));
+</script>
+</body>
+</html>

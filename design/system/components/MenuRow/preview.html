@@ -1,0 +1,12 @@
+<!-- @dsCard group="Navigation" height=330 -->
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><title>MenuRow — preview</title></head>
+<body>
+<div id="root"></div>
+<script>
+  var W = window.Wallet, h = React.createElement;
+  ReactDOM.createRoot(document.getElementById('root')).render(h('div',{className:'wl-col-demo'},h(W.MenuGroup,{title:'Tools'},h(W.MenuRow,{icon:'tag',title:'Products',subtitle:'38 products, price history'}),h(W.MenuRow,{icon:'copy',title:'Templates',subtitle:'3 templates'}),h(W.MenuRow,{icon:'chart',title:'Reports',subtitle:'Phase 5',disabled:true}))));
+</script>
+</body>
+</html>

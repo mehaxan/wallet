@@ -1,0 +1,257 @@
+{
+  "manifestVersion": 3,
+  "name": "Wallet",
+  "namespace": "Wallet",
+  "files": [
+    "components/AccountPicker/README.md",
+    "components/Amount/README.md",
+    "components/AppBar/README.md",
+    "components/Avatar/README.md",
+    "components/Banner/README.md",
+    "components/BarChart/README.md",
+    "components/BottomNav/README.md",
+    "components/BottomSheet/README.md",
+    "components/BudgetBar/README.md",
+    "components/Button/README.md",
+    "components/CategoryBars/README.md",
+    "components/CategoryPicker/README.md",
+    "components/Chip/README.md",
+    "components/ChoiceChips/README.md",
+    "components/DatePicker/README.md",
+    "components/Dialog/README.md",
+    "components/EmptyState/README.md",
+    "components/Fab/README.md",
+    "components/FileTile/README.md",
+    "components/GoalCard/README.md",
+    "components/HistoryItem/README.md",
+    "components/ItemLine/README.md",
+    "components/ListSection/README.md",
+    "components/MenuRow/README.md",
+    "components/OtpInput/README.md",
+    "components/PriceChart/README.md",
+    "components/ProductRow/README.md",
+    "components/ProgressRing/README.md",
+    "components/Segmented/README.md",
+    "components/Select/README.md",
+    "components/SideRail/README.md",
+    "components/StatCard/README.md",
+    "components/Stepper/README.md",
+    "components/Steps/README.md",
+    "components/Switch/README.md",
+    "components/TextField/README.md",
+    "components/Toast/README.md",
+    "components/TransactionRow/README.md",
+    "components/bundle.css",
+    "components/bundle.js",
+    "components/index.d.ts",
+    "tokens.css"
+  ],
+  "libraries": [
+    {
+      "name": "react",
+      "version": "18",
+      "global": "React"
+    },
+    {
+      "name": "react-dom",
+      "version": "18",
+      "global": "ReactDOM"
+    }
+  ],
+  "components": [
+    {
+      "name": "Button",
+      "group": "Actions",
+      "summary": "Buttons start actions."
+    },
+    {
+      "name": "Amount",
+      "group": "Money",
+      "summary": "Every money value in the app goes through Amount, so formatting is identical everywhere: ৳ symbol, lakh/crore grouping, true minus sign, tabular figures."
+    },
+    {
+      "name": "Chip",
+      "group": "Status",
+      "summary": "A short uppercase tag for status or type: budget state, entry kind, \"Shared\", \"Template\"."
+    },
+    {
+      "name": "BudgetBar",
+      "group": "Money",
+      "summary": "Shows how much of a budget is spent this period."
+    },
+    {
+      "name": "TransactionRow",
+      "group": "Lists",
+      "summary": "One income, expense or transfer in a list."
+    },
+    {
+      "name": "StatCard",
+      "group": "Dashboard",
+      "summary": "A headline number on the dashboard: balance, spent this month, saved this month, goal progress."
+    },
+    {
+      "name": "TextField",
+      "group": "Forms",
+      "summary": "Labelled text input."
+    },
+    {
+      "name": "Segmented",
+      "group": "Forms",
+      "summary": "A row of 2–4 mutually exclusive options."
+    },
+    {
+      "name": "AppBar",
+      "group": "Navigation",
+      "summary": "The top bar of every screen: title, optional back button, optional subtitle (the period or account being viewed) and up to two icon actions on the right (searc…"
+    },
+    {
+      "name": "BottomNav",
+      "group": "Navigation",
+      "summary": "Main navigation on phones: Home, Activity, Budgets, Goals, More."
+    },
+    {
+      "name": "SideRail",
+      "group": "Navigation",
+      "summary": "Desktop and tablet navigation (840px and wider): the same five destinations as BottomNav, plus the Wallet wordmark and a full \"Add entry\" button that replaces…"
+    },
+    {
+      "name": "Fab",
+      "group": "Actions",
+      "summary": "The floating + button that opens the add-entry sheet: the most-used action in the app."
+    },
+    {
+      "name": "BottomSheet",
+      "group": "Overlays",
+      "summary": "Panel that slides up from the bottom for focused tasks without leaving the screen."
+    },
+    {
+      "name": "Dialog",
+      "group": "Overlays",
+      "summary": "A small centred box asking a yes/no question before something that's hard to undo: deleting an entry, leaving a family, discarding a half-written entry."
+    },
+    {
+      "name": "CategoryPicker",
+      "group": "Pickers",
+      "summary": "A 4-column grid of category icons used in the add-entry sheet."
+    },
+    {
+      "name": "AccountPicker",
+      "group": "Pickers",
+      "summary": "A horizontally scrolling row of accounts (Cash, bKash, Bank…) with their current balances."
+    },
+    {
+      "name": "DatePicker",
+      "group": "Pickers",
+      "summary": "Today and Yesterday as one-tap buttons (most entries are one of the two), and a month calendar below for anything older."
+    },
+    {
+      "name": "EmptyState",
+      "group": "Feedback",
+      "summary": "What a screen shows when it has nothing yet: no entries this month, no budgets, no search results."
+    },
+    {
+      "name": "Toast",
+      "group": "Feedback",
+      "summary": "A short message near the bottom of the screen after an action: \"Entry saved\", \"Entry deleted · Undo\"."
+    },
+    {
+      "name": "ListSection",
+      "group": "Lists",
+      "summary": "Groups transaction rows under a header such as a day (\"TODAY\", \"2 DEC\") with that day's total on the right."
+    },
+    {
+      "name": "Icon"
+    },
+    {
+      "name": "ProductRow",
+      "group": "Products",
+      "summary": "One product in the Products list: name, a meta line (how often and when it was last bought, usual quantity) and, on the right, the last price per unit with its…"
+    },
+    {
+      "name": "PriceChart",
+      "group": "Products",
+      "summary": "Price per unit of one product over its purchases, as a line with a dot per purchase."
+    },
+    {
+      "name": "ItemLine",
+      "group": "Products",
+      "summary": "One line in the add-entry list (the \"cart\"): item name, a detail line and the line total, with an optional category icon and remove button."
+    },
+    {
+      "name": "MenuRow",
+      "group": "Navigation",
+      "summary": "A tappable row in the More menu and in Settings: optional icon disc, title, subtitle, and a chevron (or a custom trailing element such as an amount or a chip)."
+    },
+    {
+      "name": "OtpInput",
+      "group": "Forms",
+      "summary": "Six boxes for the authenticator code at sign-in (FR-SEC-1)."
+    },
+    {
+      "name": "Switch",
+      "group": "Forms",
+      "summary": "On/off for settings that apply at once (reminders, backup, rollover)."
+    },
+    {
+      "name": "Steps",
+      "group": "Feedback",
+      "summary": "Progress through a short linear flow: first-run setup, importing, creating a project."
+    },
+    {
+      "name": "Banner",
+      "group": "Feedback",
+      "summary": "A message that stays on the screen until its cause is gone: offline with entries waiting, budget over, backup failed, a weekly review ready."
+    },
+    {
+      "name": "ProgressRing",
+      "group": "Money",
+      "summary": "A ring showing progress toward a target, with the percentage (or custom text) in the middle."
+    },
+    {
+      "name": "GoalCard",
+      "group": "Money",
+      "summary": "One savings goal: ring, name, saved of target, and a pace line that says whether you will make it (\"On track for June\", \"৳ 2,000/month short\")."
+    },
+    {
+      "name": "BarChart",
+      "group": "Charts",
+      "summary": "One amount per period (months, weeks), oldest to newest."
+    },
+    {
+      "name": "CategoryBars",
+      "group": "Charts",
+      "summary": "Categories ranked by amount, each with a thin bar, the amount and its share of the total."
+    },
+    {
+      "name": "FileTile",
+      "group": "Lists",
+      "summary": "One document: type icon, name, a meta line (type, size, what it is linked to) and the date."
+    },
+    {
+      "name": "HistoryItem",
+      "group": "Lists",
+      "summary": "One change in an entry's history or the household activity log: who, when, what they did, and old → new value (FR-HHD-3, FR-TXN-4)."
+    },
+    {
+      "name": "Avatar",
+      "group": "Lists",
+      "summary": "A family member's initial in a disc."
+    },
+    {
+      "name": "Select",
+      "group": "Forms",
+      "summary": "A dropdown for choosing an item (rickshaw, Miniket rice, electricity) with a search box."
+    },
+    {
+      "name": "ChoiceChips",
+      "group": "Forms",
+      "summary": "Pill buttons for picking one or several short options: why you spent (need, want, emergency, gift), who it was for, the occasion."
+    },
+    {
+      "name": "Stepper",
+      "group": "Forms",
+      "summary": "A number with − and + buttons for small counts: people you paid for, pieces, nights."
+    }
+  ],
+  "assetGroups": []
+}

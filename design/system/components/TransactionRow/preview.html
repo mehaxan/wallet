@@ -1,0 +1,13 @@
+<!-- @dsCard group="Lists" height=380 -->
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><title>TransactionRow — preview</title>
+</head>
+<body>
+<div id="root" class="wl-col-demo"></div>
+<script>
+  var W = window.Wallet, h = React.createElement;
+  ReactDOM.createRoot(document.getElementById('root')).render(h('div',{className:'wl-list'},h(W.TransactionRow,{title:'Shwapno — groceries',meta:'Today · Cash · Food',amount:2350,kind:'expense',by:'Owner'}),h(W.TransactionRow,{title:'Salary',meta:'1 Dec · Bank · Income',amount:120000,kind:'income',by:'Owner'}),h(W.TransactionRow,{title:'Bank → bKash',meta:'30 Nov · Transfer',amount:5000,kind:'transfer',by:'Member'}),h(W.TransactionRow,{title:'Pharmacy',meta:'Cash · Health',amount:860,kind:'expense',by:'Member',status:'pending'}),h(W.TransactionRow,{title:'Tea and snacks',meta:'bKash · Food',amount:120,kind:'expense',by:'Owner',status:'failed'})));
+</script>
+</body>
+</html>

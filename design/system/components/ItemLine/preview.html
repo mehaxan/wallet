@@ -1,0 +1,12 @@
+<!-- @dsCard group="Products" height=170 -->
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><title>ItemLine — preview</title></head>
+<body>
+<div id="root"></div>
+<script>
+  var W = window.Wallet, h = React.createElement;
+  ReactDOM.createRoot(document.getElementById('root')).render(h('div',{className:'wl-col-demo'},h(W.ItemLine,{name:'Miniket rice',qty:10,unit:'kg',price:82,onRemove:function(){}}),h(W.ItemLine,{name:'Eggs',qty:12,unit:'pcs',price:13.5,onRemove:function(){}}),h(W.ItemLine,{name:'Vegetables',qty:1,unit:'lot',price:550})));
+</script>
+</body>
+</html>

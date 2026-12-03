@@ -1,0 +1,12 @@
+<!-- @dsCard group="Lists" height=220 -->
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><title>FileTile — preview</title></head>
+<body>
+<div id="root"></div>
+<script>
+  var W = window.Wallet, h = React.createElement;
+  ReactDOM.createRoot(document.getElementById('root')).render(h('div',{className:'wl-col-demo'},h('div',{className:'wl-list'},h(W.FileTile,{name:'Salary certificate 2025-26',type:'PDF',size:'240 KB',linked:'Tax year 2025-26',date:'2 Dec'}),h(W.FileTile,{name:'Shwapno receipt',kind:'image',type:'Photo',size:'1.1 MB',linked:'Groceries, 3 Dec',date:'3 Dec'}))));
+</script>
+</body>
+</html>

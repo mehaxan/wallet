@@ -1,0 +1,12 @@
+<!-- @dsCard group="Feedback" height=70 -->
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><title>Steps — preview</title></head>
+<body>
+<div id="root"></div>
+<script>
+  var W = window.Wallet, h = React.createElement;
+  ReactDOM.createRoot(document.getElementById('root')).render(h('div',{className:'wl-col-demo'},h(W.Steps,{current:2,total:3,label:'Accounts'})));
+</script>
+</body>
+</html>

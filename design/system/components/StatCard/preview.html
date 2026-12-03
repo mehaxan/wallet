@@ -1,0 +1,14 @@
+<!-- @dsCard group="Dashboard" height=220 -->
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><title>StatCard — preview</title>
+<style>.span2{grid-column:span 2}</style>
+</head>
+<body>
+<div id="root"></div>
+<script>
+  var W = window.Wallet, h = React.createElement;
+  ReactDOM.createRoot(document.getElementById('root')).render(h('div',{style:{display:'grid',gridTemplateColumns:'1fr 1fr',gap:'12px',padding:'16px',maxWidth:'520px'}},h(W.StatCard,{label:'Balance',value:4825000,hero:true,className:'span2',delta:{direction:'up',text:'৳ 8,200',note:'vs last month'}}),h(W.StatCard,{label:'Spent in Dec',value:21450,delta:{direction:'down',text:'12%',note:'less than Nov'}}),h(W.StatCard,{label:'Saved in Dec',value:18000})));
+</script>
+</body>
+</html>

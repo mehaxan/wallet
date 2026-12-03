@@ -1,0 +1,12 @@
+<!-- @dsCard group="Charts" height=230 -->
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><title>CategoryBars — preview</title></head>
+<body>
+<div id="root"></div>
+<script>
+  var W = window.Wallet, h = React.createElement;
+  ReactDOM.createRoot(document.getElementById('root')).render(h('div',{className:'wl-col-demo'},h(W.CategoryBars,{items:[{label:'Groceries',value:9800,share:35},{label:'Bills',value:6450,share:23},{label:'Eating out',value:5600,share:20},{label:'Transport',value:3700,share:13}]})));
+</script>
+</body>
+</html>

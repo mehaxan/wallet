@@ -1,0 +1,12 @@
+<!-- @dsCard group="Feedback" height=300 -->
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><title>EmptyState — preview</title></head>
+<body>
+<div id="root"></div>
+<script>
+  var W = window.Wallet, h = React.createElement;
+  ReactDOM.createRoot(document.getElementById('root')).render(h('div',{style:{maxWidth:'420px'}},h(W.EmptyState,{icon:'budgets',title:'No budgets yet',body:'Set a monthly limit for groceries or transport and Wallet will tell you how much is left each day.',actionLabel:'Create budget'})));
+</script>
+</body>
+</html>

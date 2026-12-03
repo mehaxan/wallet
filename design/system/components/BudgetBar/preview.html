@@ -1,0 +1,13 @@
+<!-- @dsCard group="Money" height=300 -->
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><title>BudgetBar — preview</title>
+</head>
+<body>
+<div id="root" class="wl-col-demo"></div>
+<script>
+  var W = window.Wallet, h = React.createElement;
+  ReactDOM.createRoot(document.getElementById('root')).render(h(React.Fragment,null,h(W.BudgetBar,{name:'Groceries',spent:9800,limit:15000,daysLeft:12}),h(W.BudgetBar,{name:'Transport',spent:3700,limit:4000,daysLeft:12}),h(W.BudgetBar,{name:'Eating out',spent:5600,limit:5000})));
+</script>
+</body>
+</html>

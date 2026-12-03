@@ -1,0 +1,13 @@
+<!-- @dsCard group="Actions" height=80 -->
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><title>Button — preview</title>
+</head>
+<body>
+<div id="root" class="wl-row-demo"></div>
+<script>
+  var W = window.Wallet, h = React.createElement;
+  ReactDOM.createRoot(document.getElementById('root')).render(h(React.Fragment,null,h(W.Button,{variant:'primary'},'Save entry'),h(W.Button,null,'Use template'),h(W.Button,{variant:'ghost'},'See all'),h(W.Button,{variant:'danger'},'Delete'),h(W.Button,{variant:'primary',disabled:true},'Saving')));
+</script>
+</body>
+</html>

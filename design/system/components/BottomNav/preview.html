@@ -1,0 +1,12 @@
+<!-- @dsCard group="Navigation" height=110 -->
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><title>BottomNav — preview</title></head>
+<body>
+<div id="root"></div>
+<script>
+  var W = window.Wallet, h = React.createElement;
+  ReactDOM.createRoot(document.getElementById('root')).render(h('div',{style:{maxWidth:'420px',paddingTop:'16px'}},h(W.BottomNav,{defaultValue:'home'})));
+</script>
+</body>
+</html>

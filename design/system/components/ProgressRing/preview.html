@@ -1,0 +1,12 @@
+<!-- @dsCard group="Money" height=100 -->
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><title>ProgressRing — preview</title></head>
+<body>
+<div id="root" class="wl-row-demo"></div>
+<script>
+  var W = window.Wallet, h = React.createElement;
+  ReactDOM.createRoot(document.getElementById('root')).render(h(React.Fragment,null,h(W.ProgressRing,{value:0.62,label:'Emergency fund'}),h(W.ProgressRing,{value:0.3,tone:'warning',label:'School fees'}),h(W.ProgressRing,{value:1,tone:'income',label:'Laptop'})));
+</script>
+</body>
+</html>

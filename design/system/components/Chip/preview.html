@@ -1,0 +1,13 @@
+<!-- @dsCard group="Status" height=64 -->
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><title>Chip — preview</title>
+</head>
+<body>
+<div id="root" class="wl-row-demo"></div>
+<script>
+  var W = window.Wallet, h = React.createElement;
+  ReactDOM.createRoot(document.getElementById('root')).render(h(React.Fragment,null,h(W.Chip,null,'Cash'),h(W.Chip,{tone:'brand'},'Shared'),h(W.Chip,{tone:'income'},'Income'),h(W.Chip,{tone:'expense'},'Expense'),h(W.Chip,{tone:'transfer'},'Transfer'),h(W.Chip,{tone:'warning'},'Near limit'),h(W.Chip,{tone:'danger'},'Over')));
+</script>
+</body>
+</html>

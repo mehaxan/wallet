@@ -1,0 +1,12 @@
+<!-- @dsCard group="Lists" height=260 -->
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><title>HistoryItem — preview</title></head>
+<body>
+<div id="root"></div>
+<script>
+  var W = window.Wallet, h = React.createElement;
+  ReactDOM.createRoot(document.getElementById('root')).render(h('div',{className:'wl-col-demo'},h(W.HistoryItem,{who:'Member',when:'Today 7:05 pm',action:'Changed the amount',from:'৳ 2,300',to:'৳ 2,350'}),h(W.HistoryItem,{who:'Owner',when:'Today 6:40 pm',action:'Added this entry',last:true})));
+</script>
+</body>
+</html>

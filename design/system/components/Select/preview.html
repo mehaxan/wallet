@@ -1,0 +1,12 @@
+<!-- @dsCard group="Forms" height=360 -->
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><title>Select — preview</title></head>
+<body>
+<div id="root"></div>
+<script>
+  var W = window.Wallet, h = React.createElement;
+  ReactDOM.createRoot(document.getElementById('root')).render(h('div',{className:'wl-col-demo',style:{minHeight:'320px'}},h(W.Select,{label:'Item',defaultOpen:true,defaultValue:'rickshaw',options:[{value:'rickshaw',label:'Rickshaw',meta:'Used 24 times'},{value:'bus',label:'Bus',meta:'Used 9 times'},{value:'cng',label:'CNG',meta:'Used 6 times'},{value:'train',label:'Train'},{value:'plane',label:'Aeroplane'},{value:'launch',label:'Launch / ship'}]})));
+</script>
+</body>
+</html>

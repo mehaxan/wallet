@@ -1,0 +1,12 @@
+<!-- @dsCard group="Forms" height=120 -->
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><title>ChoiceChips — preview</title></head>
+<body>
+<div id="root"></div>
+<script>
+  var W = window.Wallet, h = React.createElement;
+  ReactDOM.createRoot(document.getElementById('root')).render(h('div',{className:'wl-col-demo'},h(W.ChoiceChips,{label:'Why',defaultValue:'need',options:[{value:'need',label:'Need'},{value:'want',label:'Want'},{value:'emergency',label:'Emergency'},{value:'gift',label:'Gift'},{value:'planned',label:'Planned'}]})));
+</script>
+</body>
+</html>

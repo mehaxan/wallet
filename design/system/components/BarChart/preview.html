@@ -1,0 +1,12 @@
+<!-- @dsCard group="Charts" height=220 -->
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><title>BarChart — preview</title></head>
+<body>
+<div id="root"></div>
+<script>
+  var W = window.Wallet, h = React.createElement;
+  ReactDOM.createRoot(document.getElementById('root')).render(h('div',{style:{maxWidth:'360px',padding:'16px'}},h(W.BarChart,{title:'Spending by month',reference:45000,data:[{label:'Jul',value:41200},{label:'Aug',value:46800,over:true},{label:'Sep',value:39900},{label:'Oct',value:43100},{label:'Nov',value:44600},{label:'Dec',value:28350}]})));
+</script>
+</body>
+</html>

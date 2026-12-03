@@ -1,0 +1,24 @@
+# Private originals kept locally, never committed
+/Family Money Manager - SRS v0.1.md
+/Wallet — v1 screens.html
+/Wallet.zip
+
+# Dependencies and build output
+node_modules/
+dist/
+tmp/
+coverage/
+.nx/cache
+.nx/workspace-data
+.angular/
+
+# Env and secrets
+.env
+.env.*
+!.env.example
+
+# OS and editors
+.DS_Store
+.idea/
+.vscode/*
+!.vscode/extensions.json

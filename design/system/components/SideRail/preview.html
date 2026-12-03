@@ -1,0 +1,12 @@
+<!-- @dsCard group="Navigation" height=380 -->
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><title>SideRail — preview</title></head>
+<body>
+<div id="root"></div>
+<script>
+  var W = window.Wallet, h = React.createElement;
+  ReactDOM.createRoot(document.getElementById('root')).render(h('div',{style:{height:'360px',display:'flex'}},h(W.SideRail,{defaultValue:'budgets',onAdd:function(){}})));
+</script>
+</body>
+</html>

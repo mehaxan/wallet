@@ -1,0 +1,13 @@
+<!-- @dsCard group="Money" height=120 -->
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><title>Amount — preview</title>
+</head>
+<body>
+<div id="root" class="wl-row-demo"></div>
+<script>
+  var W = window.Wallet, h = React.createElement;
+  ReactDOM.createRoot(document.getElementById('root')).render(h(React.Fragment,null,h(W.Amount,{value:4825000,size:'hero'}),h(W.Amount,{value:12400,size:'lg'}),h(W.Amount,{value:85000,kind:'income'}),h(W.Amount,{value:320,kind:'expense'}),h(W.Amount,{value:5000,kind:'transfer'})));
+</script>
+</body>
+</html>

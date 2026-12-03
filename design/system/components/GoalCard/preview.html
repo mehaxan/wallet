@@ -1,0 +1,12 @@
+<!-- @dsCard group="Money" height=280 -->
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><title>GoalCard — preview</title></head>
+<body>
+<div id="root"></div>
+<script>
+  var W = window.Wallet, h = React.createElement;
+  ReactDOM.createRoot(document.getElementById('root')).render(h('div',{className:'wl-col-demo'},h(W.GoalCard,{name:'Emergency fund',saved:186000,target:300000,pace:'On track for Aug 2027',status:'on-track'}),h(W.GoalCard,{name:'School fees 2027',saved:24000,target:80000,pace:'৳ 2,000/month short',status:'behind'})));
+</script>
+</body>
+</html>

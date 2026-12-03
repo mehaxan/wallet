@@ -1,0 +1,12 @@
+<!-- @dsCard group="Lists" height=330 -->
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><title>ListSection — preview</title></head>
+<body>
+<div id="root"></div>
+<script>
+  var W = window.Wallet, h = React.createElement;
+  ReactDOM.createRoot(document.getElementById('root')).render(h('div',{className:'wl-col-demo'},h(W.ListSection,{title:'Today',total:2760},h(W.TransactionRow,{title:'Shwapno — groceries',meta:'Cash · Groceries',amount:2350,kind:'expense',by:'Owner'}),h(W.TransactionRow,{title:'Rickshaw',meta:'Cash · Transport',amount:410,kind:'expense',by:'Member'})),h(W.ListSection,{title:'2 Dec',total:120},h(W.TransactionRow,{title:'Tea and snacks',meta:'bKash · Food',amount:120,kind:'expense',by:'Owner'}))));
+</script>
+</body>
+</html>

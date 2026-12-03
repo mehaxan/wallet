@@ -1,0 +1,12 @@
+<!-- @dsCard group="Products" height=230 -->
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><title>ProductRow — preview</title></head>
+<body>
+<div id="root"></div>
+<script>
+  var W = window.Wallet, h = React.createElement;
+  ReactDOM.createRoot(document.getElementById('root')).render(h('div',{className:'wl-col-demo'},h('div',{className:'wl-list'},h(W.ProductRow,{name:'Miniket rice',meta:'7 times · last 3 Dec · 10 kg',price:82,unit:'kg',change:4}),h(W.ProductRow,{name:'Soybean oil',meta:'5 times · last 3 Dec · 2 L',price:190,unit:'L',change:-5}),h(W.ProductRow,{name:'Rui fish',meta:'9 times · last 3 Dec · 1.5 kg',price:400,unit:'kg',change:0}))));
+</script>
+</body>
+</html>

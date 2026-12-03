@@ -1,0 +1,12 @@
+<!-- @dsCard group="Pickers" height=110 -->
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><title>AccountPicker — preview</title></head>
+<body>
+<div id="root"></div>
+<script>
+  var W = window.Wallet, h = React.createElement;
+  ReactDOM.createRoot(document.getElementById('root')).render(h('div',{style:{maxWidth:'420px',padding:'16px'}},h(W.AccountPicker,{accounts:[{id:'cash',name:'Cash',icon:'cash',balance:6450},{id:'bkash',name:'bKash',icon:'phone',balance:12300},{id:'bank',name:'Bank',icon:'bank',balance:186500}]})));
+</script>
+</body>
+</html>
