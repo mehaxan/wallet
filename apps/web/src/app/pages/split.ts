@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, computed, effect, inject, input, signal, untracked } from '@angular/core';
-import { formatTaka, parseTaka, poishaToInput, todayLocal, type TxnType } from '@wallet/shared';
+import { computeTotal, formatTaka, parseTaka, poishaToInput, todayLocal, type TxnType } from '@wallet/shared';
 import { errorText, uuid } from '../core/api';
 import { Nav } from '../core/nav';
 import { Store } from '../core/store';
@@ -145,9 +145,12 @@ export class SplitPage {
     try {
       await this.store.replaceSplit(group, this.date(), filled.map((p) => {
         const cur = p.id ? byId.get(p.id) : undefined;
-        const keep = cur && cur.categoryId === p.categoryId;
+        const amount = parseTaka(p.amountText)!;
+        // Fields stay only if they still add up to this part's amount (e.g. 1.5 kg × ৳ 80 needs ৳ 120).
+        const total = cur ? computeTotal(this.store.schemaFor(cur.categoryId, cur.fieldVersion), cur.fields) : null;
+        const keep = cur && cur.categoryId === p.categoryId && (total === null || total === amount);
         return {
-          id: p.id ?? undefined, type: this.kind(), amount: parseTaka(p.amountText)!, accountId: account,
+          id: p.id ?? undefined, type: this.kind(), amount, accountId: account,
           categoryId: p.categoryId, itemId: keep ? cur.itemId : null, fields: keep ? cur.fields : {}, fieldVersion: keep ? cur.fieldVersion : (this.store.categoryById().get(p.categoryId ?? '')?.fieldVersion ?? 0),
           why: cur?.why ?? null, forWhom: cur?.forWhom ?? null, occasion: cur?.occasion ?? null, tags: cur?.tags ?? [], note: p.note.trim() || null,
         };
