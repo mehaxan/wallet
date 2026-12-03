@@ -2,7 +2,7 @@
 
 A private money manager for one household: fast manual entry for cash-heavy spending, shared in real time between two members, turned into budgets, trends and reports. It's an installable web app (PWA) for Android phones and desktop browsers, with amounts in Bangladeshi taka (৳).
 
-> Status: planning is done and the build is starting. No code yet.
+> Status: v1 is built (onboarding, recording, reporting) and heading to its first release.
 
 ## Plan
 
@@ -24,3 +24,16 @@ Nx monorepo: Angular PWA (`apps/web`), NestJS API (`apps/api`), shared types and
 ## Versioning
 
 [Semantic Versioning](https://semver.org), produced by [release-please](https://github.com/googleapis/release-please) from [Conventional Commits](https://www.conventionalcommits.org). Pull request titles must follow it (`feat(web): …`, `fix(api): …`), since squash merges use the title as the commit message. The running version and build SHA show in **More › About**, on the sign-in footer and at `/api/health`.
+
+## Run it locally
+
+```sh
+docker compose up -d db
+cp .env.example .env        # set SETUP_TOKEN to any string for local use
+pnpm install
+pnpm nx serve web           # http://localhost:4200, choose "Set up" and enter the SETUP_TOKEN
+```
+
+Tests: `pnpm nx run-many -t lint typecheck test build`. Contributor notes: [AGENTS.md](AGENTS.md). Operations:
+[deploy](docs/runbooks/deploy.md), [backup](docs/runbooks/backup.md), [restore](docs/runbooks/restore.md),
+[account recovery](docs/runbooks/recovery.md).

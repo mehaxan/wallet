@@ -1,0 +1,15 @@
+node_modules
+dist
+.nx
+.angular
+.git
+.claude
+.env
+.env.*
+!.env.example
+coverage
+*.md
+!docs/**
+Wallet.zip
+Wallet — v1 screens.html
+Family Money Manager - SRS v0.1.md

@@ -1,0 +1,45 @@
+name: Deploy
+
+# Staging follows main; production follows release tags (v*).
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+  workflow_dispatch:
+    inputs:
+      environment:
+        description: staging or production
+        required: true
+        default: staging
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment: ${{ github.event.inputs.environment || (startsWith(github.ref, 'refs/tags/v') && 'production' || 'staging') }}
+    env:
+      RAILWAY_TOKEN: ${{ secrets.RAILWAY_TOKEN }}
+      TARGET: ${{ github.event.inputs.environment || (startsWith(github.ref, 'refs/tags/v') && 'production' || 'staging') }}
+    steps:
+      - uses: actions/checkout@v5
+      - name: Skip when Railway is not configured
+        id: check
+        run: |
+          if [ -z "$RAILWAY_TOKEN" ]; then echo "RAILWAY_TOKEN is not set for $TARGET; skipping."; echo "skip=true" >> "$GITHUB_OUTPUT"; fi
+      - name: Deploy to Railway
+        if: steps.check.outputs.skip != 'true'
+        run: npx --yes @railway/cli@latest up --ci --service wallet --environment "$TARGET"
+      - name: Wait for health
+        if: steps.check.outputs.skip != 'true' && vars.APP_URL != ''
+        run: |
+          for i in $(seq 1 30); do
+            if curl -fsS "${{ vars.APP_URL }}/api/health" | grep -q '"status":"ok"'; then curl -fsS "${{ vars.APP_URL }}/api/health"; exit 0; fi
+            sleep 10
+          done
+          echo "Health check did not pass"; exit 1
