@@ -50,7 +50,7 @@ const LOCAL_DAYS = 85;
           <div class="wl-section-head"><span class="wl-section-title">{{ g.category.name }}</span></div>
           <div class="wl-list">
             <button type="button" class="wl-budget-row" (click)="edit(g.category, g)">
-              <wl-budget-bar [name]="g.children.length ? 'All ' + g.category.name.toLowerCase() : g.category.name" [spent]="g.spent" [limit]="g.limit!" />
+              <wl-budget-bar [name]="g.derived ? g.category.name + ' (budgeted parts)' : g.children.length ? 'All ' + g.category.name.toLowerCase() : g.category.name" [spent]="g.spent" [limit]="g.limit!" />
             </button>
             @for (c of g.children; track c.category.id) {
               <button type="button" class="wl-budget-row" (click)="edit(c.category, c)">

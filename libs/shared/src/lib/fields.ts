@@ -187,7 +187,9 @@ export function describeValues(schema: FieldSchema, values: FieldValues, formatM
   for (const f of schema.fields) {
     if (used.has(f.key) || isBlank(get(f.key))) continue;
     const v = get(f.key);
-    out.push(f.type === 'money' && typeof v === 'number' ? formatMoney(v) : String(v));
+    if (f.type === 'money' && typeof v === 'number') out.push(formatMoney(v));
+    else if (f.type === 'count' && typeof v === 'number') out.push(f.key === 'people' ? `${v} ${v === 1 ? 'person' : 'people'}` : `${v} ${f.label.toLowerCase()}`);
+    else out.push(String(v));
   }
   return out.join(' · ');
 }

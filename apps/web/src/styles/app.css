@@ -83,3 +83,5 @@ select.wl-native option { background: var(--surface-300); color: var(--ink); }
 
 /* The field box shows focus (border); no second ring on the input inside it. */
 .wl-field-box input:focus-visible, .wl-field-box select:focus-visible { box-shadow: none; }
+.wl-catbar-track, .wl-catbar-fill, .wl-budget-track, .wl-budget-fill { display: block; }
+.wl-grid-desk > * { min-width: 0; }

@@ -6,6 +6,8 @@ export interface BudgetLine {
   spent: number;
   /** The limit set on this category, or for a group without its own, the sum of its children's. */
   limit: number | null;
+  /** True when a group's limit is the sum of its children's; `spent` then counts only those children. */
+  derived?: boolean;
   children: BudgetLine[];
 }
 
@@ -34,8 +36,14 @@ export function budgetLines(categories: readonly Category[], budgets: readonly B
       const l = line(g);
       l.children = expense.filter((c) => c.parentId === g.id).map(line);
       if (l.limit === null) {
-        const sum = l.children.reduce((s, c) => s + (c.limit ?? 0), 0);
-        l.limit = sum > 0 ? sum : null;
+        const limited = l.children.filter((c) => c.limit);
+        const sum = limited.reduce((s, c) => s + (c.limit ?? 0), 0);
+        if (sum > 0) {
+          // Compare like with like: spending in the budgeted children against their limits.
+          l.limit = sum;
+          l.spent = limited.reduce((s, c) => s + c.spent, 0);
+          l.derived = true;
+        }
       }
       return l;
     });

@@ -35,6 +35,12 @@ const EXTRA_PATHS: Record<string, string> = {
   income: 'M12 19V5M6 11l6-6 6 6',
   other: 'M5 12h.01M12 12h.01M19 12h.01',
   question: 'M9 9a3 3 0 1 1 4 2.8c-.6.3-1 .9-1 1.6V14M12 17.5h.01',
+  briefcase: 'M3 8h18v12H3zM8 8V5h8v3M3 13h18',
+  coffee: 'M4 9h13v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5zM17 10h1.5a2.5 2.5 0 0 1 0 5H17M8 3v3M12 3v3',
+  percent: 'M19 5L5 19M7 5a2 2 0 1 0 0 4a2 2 0 1 0 0-4zM17 15a2 2 0 1 0 0 4a2 2 0 1 0 0-4z',
+  piggy: 'M5 11a7 6 0 0 1 13-2h2v4l-2 1v3h-3v-2H9v2H6v-3a6 6 0 0 1-1-3zM15 10h.01M10 6.5a3 3 0 0 1 3-1.5',
+  shirt: 'M8 3l-5 3 2 4 2-1v12h10V9l2 1 2-4-5-3a4 4 0 0 1-8 0z',
+  sparkles: 'M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8zM19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z',
 };
 
 export const ALL_ICONS: Record<string, string> = { ...ICON_PATHS, ...EXTRA_PATHS };
