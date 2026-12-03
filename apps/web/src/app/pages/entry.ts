@@ -1,4 +1,3 @@
-import { Location } from '@angular/common';
 import { ChangeDetectionStrategy, Component, computed, effect, inject, input, signal } from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
 import {
@@ -6,6 +5,7 @@ import {
   validateFieldValues, WHY_OPTIONS, type ChangeLogEntry, type FieldValues, type Transaction, type Why,
 } from '@wallet/shared';
 import { Api, errorText, uuid } from '../core/api';
+import { Nav } from '../core/nav';
 import { Store } from '../core/store';
 import { Toasts } from '../core/ui-state';
 import { WlAmount, WlAppBar, WlBanner, WlChips, WlDialog, WlEmpty, WlSelect } from '../ui/ui';
@@ -160,7 +160,7 @@ export class EntryPage {
   private readonly api = inject(Api);
   private readonly toasts = inject(Toasts);
   private readonly router = inject(Router);
-  private readonly location = inject(Location);
+  private readonly nav = inject(Nav);
   readonly id = input.required<string>();
   readonly today = todayLocal();
   readonly whyOptions = WHY_OPTIONS.map((w) => ({ value: w, label: w.charAt(0).toUpperCase() + w.slice(1) }));
@@ -386,8 +386,7 @@ export class EntryPage {
           if (fee) void this.store.restoreTxn(fee);
         },
       });
-      if (history.length > 1) this.location.back();
-      else void this.router.navigateByUrl('/activity');
+      this.nav.back('/activity');
     } catch (e) {
       this.toasts.error(errorText(e));
     }

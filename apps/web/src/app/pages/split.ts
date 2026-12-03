@@ -1,7 +1,7 @@
-import { Location } from '@angular/common';
 import { ChangeDetectionStrategy, Component, computed, effect, inject, input, signal, untracked } from '@angular/core';
 import { formatTaka, parseTaka, poishaToInput, todayLocal, type TxnType } from '@wallet/shared';
 import { errorText, uuid } from '../core/api';
+import { Nav } from '../core/nav';
 import { Store } from '../core/store';
 import { Toasts } from '../core/ui-state';
 import { WlAppBar, WlIcon, WlSelect } from '../ui/ui';
@@ -70,7 +70,7 @@ interface Part {
 export class SplitPage {
   readonly store = inject(Store);
   private readonly toasts = inject(Toasts);
-  private readonly location = inject(Location);
+  private readonly nav = inject(Nav);
   readonly groupId = input.required<string>();
   /** The entry being split, for a new split. */
   readonly from = input<string | undefined>(undefined);
@@ -155,7 +155,7 @@ export class SplitPage {
       // The original was removed from the parts: delete it too.
       if (original && !keptOriginal) await this.store.deleteTxns([original.id]);
       this.toasts.show(`Saved ${filled.length} parts`);
-      this.location.back();
+      this.nav.back('/activity');
     } catch (e) {
       this.error.set(errorText(e));
     }

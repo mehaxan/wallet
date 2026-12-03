@@ -1,4 +1,4 @@
-import { Location } from '@angular/common';
+import { Nav } from '../core/nav';
 import { afterNextRender, ChangeDetectionStrategy, Component, computed, effect, ElementRef, inject, input, signal, untracked, viewChild } from '@angular/core';
 import { Router } from '@angular/router';
 import {
@@ -198,7 +198,7 @@ export class AddPage {
   readonly store = inject(Store);
   private readonly toasts = inject(Toasts);
   private readonly router = inject(Router);
-  private readonly location = inject(Location);
+  private readonly nav = inject(Nav);
 
   /** Query params (?type=expense, ?template=id). */
   readonly type = input<string | undefined>(undefined);
@@ -462,8 +462,7 @@ export class AddPage {
       }
       const n = lines.length;
       this.toasts.show(n === 1 ? 'Saved' : `Saved ${n} entries`, { actionLabel: 'Undo', action: () => void this.store.deleteTxns(ids) });
-      if (history.length > 1) this.location.back();
-      else void this.router.navigateByUrl('/');
+      this.nav.back('/');
     } catch (e) {
       this.error.set(errorText(e));
     } finally {

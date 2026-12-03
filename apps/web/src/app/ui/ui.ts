@@ -5,7 +5,7 @@
 import { NgTemplateOutlet } from '@angular/common';
 import { ChangeDetectionStrategy, Component, computed, ElementRef, HostListener, inject, input, model, output, Pipe, type PipeTransform, signal, viewChild } from '@angular/core';
 import { DomSanitizer, type SafeHtml } from '@angular/platform-browser';
-import { Location } from '@angular/common';
+import { Nav } from '../core/nav';
 import { formatTaka, type AmountKind } from '@wallet/shared';
 import { ICON_PATHS } from './icon-paths';
 
@@ -94,15 +94,16 @@ export class WlAmount {
   </header>`,
 })
 export class WlAppBar {
-  private readonly location = inject(Location);
+  private readonly nav = inject(Nav);
   readonly title = input.required<string>();
   readonly subtitle = input<string | null | undefined>(null);
   readonly back = input(false);
+  /** Where Back goes when the screen was opened directly. */
+  readonly fallback = input('/');
   readonly backed = output<void>();
 
   goBack(): void {
-    if (history.length > 1) this.location.back();
-    else location.assign('/');
+    this.nav.back(this.fallback());
     this.backed.emit();
   }
 }

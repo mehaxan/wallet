@@ -1,7 +1,7 @@
-import { Location } from '@angular/common';
 import { ChangeDetectionStrategy, Component, computed, inject, input, signal } from '@angular/core';
 import { formatTaka, parseTaka } from '@wallet/shared';
 import { errorText, uuid } from '../core/api';
+import { Nav } from '../core/nav';
 import { Store } from '../core/store';
 import { Toasts } from '../core/ui-state';
 import { TakaPipe, WlAppBar, WlBanner, WlEmpty } from '../ui/ui';
@@ -57,7 +57,7 @@ interface ReconcileResult {
 export class ReconcilePage {
   readonly store = inject(Store);
   private readonly toasts = inject(Toasts);
-  private readonly location = inject(Location);
+  private readonly nav = inject(Nav);
   readonly id = input.required<string>();
   readonly formatTaka = formatTaka;
 
@@ -79,13 +79,13 @@ export class ReconcilePage {
     if (counted === null || counted < 0) return void this.error.set('Enter the amount you counted');
     if (this.difference() === 0) {
       this.toasts.show('All matches');
-      return this.location.back();
+      return this.nav.back('/accounts');
     }
     this.saving.set(true);
     try {
       const r = await this.store.mutate((api) => api.post<ReconcileResult>(`/accounts/${this.id()}/reconcile`, { txnId: uuid(), counted, note: this.note().trim() || undefined }));
       this.toasts.show(r.difference === 0 ? 'All matches' : `Recorded ${formatTaka(Math.abs(r.difference))} as Untracked`);
-      this.location.back();
+      this.nav.back('/accounts');
     } catch (e) {
       this.error.set(errorText(e));
     } finally {

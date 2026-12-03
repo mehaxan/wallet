@@ -59,9 +59,9 @@ export class Shell {
   private readonly url = toSignal(this.router.events.pipe(filter((e) => e instanceof NavigationEnd), map((e) => e.urlAfterRedirects)), { initialValue: this.router.url });
   readonly tab = computed(() => {
     const seg = this.url().split(/[/?#]/)[1] ?? '';
-    return NAV.some((n) => n.id === seg) ? seg : seg === 'review' || seg === 'trends' ? 'reports' : seg === 'entry' || seg === 'search' ? 'activity' : 'more';
+    return NAV.some((n) => n.id === seg) ? seg : seg === 'review' || seg === 'trends' ? 'reports' : seg === 'entry' || seg === 'search' || seg === 'split' ? 'activity' : seg === 'add' ? 'none' : 'more';
   });
-  readonly showFab = computed(() => ['', 'activity', 'budgets'].includes(this.tab()) && !this.url().startsWith('/add'));
+  readonly showFab = computed(() => ['/', '/activity', '/budgets'].includes(this.url().split(/[?#]/)[0]));
   readonly household = computed(() => this.store.household()?.name ?? '');
   private readonly started = signal(false);
 

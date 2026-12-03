@@ -80,3 +80,6 @@ select.wl-native option { background: var(--surface-300); color: var(--ink); }
 
 /* Calendar day header in lists */
 .wl-day-head { display: flex; justify-content: space-between; align-items: baseline; padding: 0 var(--space-1); }
+
+/* The field box shows focus (border); no second ring on the input inside it. */
+.wl-field-box input:focus-visible, .wl-field-box select:focus-visible { box-shadow: none; }

@@ -1,8 +1,8 @@
-import { Location } from '@angular/common';
 import { ChangeDetectionStrategy, Component, computed, effect, inject, input, signal, untracked } from '@angular/core';
 import { Router } from '@angular/router';
 import { describeSchedule, parseTaka, poishaToInput, todayLocal, type Schedule, type ScheduleFreq, type Template, type TemplateEntry, type TxnType } from '@wallet/shared';
 import { errorText, uuid } from '../core/api';
+import { Nav } from '../core/nav';
 import { Store } from '../core/store';
 import { Toasts } from '../core/ui-state';
 import { WlAppBar, WlDialog, WlIcon, WlSelect, WlSwitch } from '../ui/ui';
@@ -166,7 +166,7 @@ export class TemplateEditPage {
   readonly store = inject(Store);
   private readonly toasts = inject(Toasts);
   private readonly router = inject(Router);
-  private readonly location = inject(Location);
+  private readonly nav = inject(Nav);
   readonly id = input.required<string>();
   readonly weekdays = WEEKDAYS;
 
@@ -280,7 +280,7 @@ export class TemplateEditPage {
         void this.router.navigate(['/templates'], { replaceUrl: true });
       } else {
         await this.store.mutate((api) => api.patch(`/templates/${this.id()}`, body));
-        this.location.back();
+        this.nav.back('/templates');
       }
       this.toasts.show('Template saved');
     } catch (e) {
