@@ -196,6 +196,25 @@ describe('ledger (FR-TXN, FR-ACC, FR-CAT, FR-ITM-8/9, FR-TPL, FR-BUD)', () => {
     expect(s.transactions.filter((t: { splitGroupId: string }) => t.splitGroupId === group)).toHaveLength(1);
   });
 
+  it('splitting an existing entry keeps its id and history', async () => {
+    const cash = await createAccount(h.client, { openingBalance: 1_000_000 });
+    const g = await category(h.client, 'Groceries');
+    const hh = await category(h.client, 'Household');
+    const id = randomUUID();
+    await h.client.post('/transactions/batch', { localDate: D, lines: [line({ id, accountId: cash.id, categoryId: g.id, amount: 300_000 })] }).expect(200);
+    const group = randomUUID();
+    await h.client.put(`/transactions/split/${group}`, { localDate: D, lines: [
+      { id, type: 'expense', amount: 200_000, accountId: cash.id, categoryId: g.id },
+      { id: randomUUID(), type: 'expense', amount: 100_000, accountId: cash.id, categoryId: hh.id },
+    ] }).expect(200);
+    const s = await syncAll(h.client);
+    expect(s.transactions.find((t: { id: string }) => t.id === id)).toMatchObject({ splitGroupId: group, amount: 200_000 });
+    expect(s.transactions.filter((t: { splitGroupId: string }) => t.splitGroupId === group)).toHaveLength(2);
+    expect(s.balances[cash.id]).toBe(700_000);
+    const hist = (await h.client.get(`/history/${id}`)).body;
+    expect(hist.some((x: { action: string }) => x.action === 'create')).toBe(true);
+  });
+
   it('budgets: the limit in effect, spending against it', async () => {
     const cash = await createAccount(h.client);
     const g = await category(h.client, 'Groceries');

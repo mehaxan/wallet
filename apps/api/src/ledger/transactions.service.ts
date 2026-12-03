@@ -182,6 +182,7 @@ export class TransactionsService {
     };
     for (const k of ['forWhom', 'occasion', 'note'] as const) if (patch[k] !== undefined) changes[k] = patch[k]?.trim() || null;
     if (patch.tags !== undefined) changes['tags'] = patch.tags.map((t) => t.trim()).filter(Boolean);
+    if (patch.splitGroupId !== undefined) changes['splitGroupId'] = patch.splitGroupId;
     if (patch.localDate !== undefined && patch.localDate !== before.localDate) {
       changes['localDate'] = patch.localDate;
       changes['occurredAt'] = instantFor(patch.localDate, new Date(before.occurredAt)).toISOString();
@@ -224,7 +225,11 @@ export class TransactionsService {
     for (const [i, line] of batch.lines.entries()) {
       if (line.type !== 'expense' && line.type !== 'income') throw lineError(i, 'Split parts are expenses or income');
       const cur = existing.find((e) => e.id === line.id);
-      if (cur) out.push(await this.update(tx, ctx, line.id, { ...line, localDate: batch.localDate }));
+      // An entry being split for the first time becomes the first part, keeping its id and history.
+      const adopt = cur ? null : await findOne<TxnRow>(tx, transactions, ctx.householdId, line.id);
+      if (adopt && adopt.splitGroupId && adopt.splitGroupId !== groupId) throw lineError(i, 'That entry is part of another split');
+      if (adopt && adopt.type === 'transfer') throw lineError(i, 'Transfers cannot be split');
+      if (cur || adopt) out.push(await this.update(tx, ctx, line.id, { ...line, localDate: batch.localDate, splitGroupId: groupId }));
       else out.push(...(await this.createLines(tx, ctx, { ...batch, lines: [{ ...line, splitGroupId: groupId }] })));
     }
     return out;

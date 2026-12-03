@@ -139,19 +139,21 @@ export class SplitPage {
     }
     const group = this.groupId();
     const byId = this.store.txnById();
-    // The API only updates rows already in the group, so a new split replaces the original entry.
+    // A first split keeps the original entry (same id and history) as its first part.
     const original = this.from() && !this.store.transactions().some((t) => t.splitGroupId === group) ? byId.get(this.from()!) : undefined;
+    const keptOriginal = !!original && filled.some((p) => p.id === original.id);
     try {
       await this.store.replaceSplit(group, this.date(), filled.map((p) => {
         const cur = p.id ? byId.get(p.id) : undefined;
         const keep = cur && cur.categoryId === p.categoryId;
         return {
-          id: original && p.id === original.id ? undefined : (p.id ?? undefined), type: this.kind(), amount: parseTaka(p.amountText)!, accountId: account,
+          id: p.id ?? undefined, type: this.kind(), amount: parseTaka(p.amountText)!, accountId: account,
           categoryId: p.categoryId, itemId: keep ? cur.itemId : null, fields: keep ? cur.fields : {}, fieldVersion: keep ? cur.fieldVersion : (this.store.categoryById().get(p.categoryId ?? '')?.fieldVersion ?? 0),
           why: cur?.why ?? null, forWhom: cur?.forWhom ?? null, occasion: cur?.occasion ?? null, tags: cur?.tags ?? [], note: p.note.trim() || null,
         };
       }));
-      if (original) await this.store.deleteTxns([original.id]);
+      // The original was removed from the parts: delete it too.
+      if (original && !keptOriginal) await this.store.deleteTxns([original.id]);
       this.toasts.show(`Saved ${filled.length} parts`);
       this.location.back();
     } catch (e) {
