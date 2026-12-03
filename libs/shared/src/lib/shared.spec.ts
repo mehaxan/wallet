@@ -8,7 +8,7 @@ describe('parseTaka', () => {
   it.each([
     ['1,25,000.50', 12_500_050],
     ['125000.5', 12_500_050],
-    ['৳ 320', 32_000],
+    ['৳\u2009320', 32_000],
     ['0.05', 5],
     ['−50', -5_000],
     ['  7  ', 700],
@@ -29,19 +29,19 @@ describe('parseTaka', () => {
 
 describe('formatTaka', () => {
   it('groups the South Asian way with a thin space', () => {
-    expect(formatTaka(12_500_000)).toBe('৳ 1,25,000');
-    expect(formatTaka(4_825_000)).toBe('৳ 48,250');
+    expect(formatTaka(12_500_000)).toBe('৳\u20091,25,000');
+    expect(formatTaka(4_825_000)).toBe('৳\u200948,250');
   });
   it('shows decimals only when not .00, unless asked', () => {
-    expect(formatTaka(32_050)).toBe('৳ 320.50');
-    expect(formatTaka(32_000)).toBe('৳ 320');
-    expect(formatTaka(32_000, { decimals: true })).toBe('৳ 320.00');
+    expect(formatTaka(32_050)).toBe('৳\u2009320.50');
+    expect(formatTaka(32_000)).toBe('৳\u2009320');
+    expect(formatTaka(32_000, { decimals: true })).toBe('৳\u2009320.00');
   });
   it('uses + for income, a true minus for expense, no sign for transfer', () => {
-    expect(formatTaka(50_000, { kind: 'income' })).toBe('+ ৳ 500');
-    expect(formatTaka(32_000, { kind: 'expense' })).toBe('− ৳ 320');
-    expect(formatTaka(32_000, { kind: 'transfer' })).toBe('৳ 320');
-    expect(formatTaka(-5_000_00)).toBe('− ৳ 5,000');
+    expect(formatTaka(50_000, { kind: 'income' })).toBe('+\u2009৳\u2009500');
+    expect(formatTaka(32_000, { kind: 'expense' })).toBe('−\u2009৳\u2009320');
+    expect(formatTaka(32_000, { kind: 'transfer' })).toBe('৳\u2009320');
+    expect(formatTaka(-5_000_00)).toBe('−\u2009৳\u20095,000');
   });
   it('short labels', () => {
     expect(formatShort(12_500_000)).toBe('1.3L');
@@ -52,7 +52,7 @@ describe('formatTaka', () => {
 
 describe('multiplyQuantity', () => {
   it('multiplies decimal quantities without float error', () => {
-    expect(multiplyQuantity('1.5', 6_000)).toBe(9_000); // 1.5 kg × ৳ 60
+    expect(multiplyQuantity('1.5', 6_000)).toBe(9_000); // 1.5 kg × ৳\u200960
     expect(multiplyQuantity('0.25', 33_333)).toBe(8_333); // rounds 8333.25 down
     expect(multiplyQuantity('0.5', 33_333)).toBe(16_667); // rounds 16666.5 up
     expect(multiplyQuantity(3, 1_250)).toBe(3_750);
@@ -164,7 +164,7 @@ describe('fields', () => {
   it('describes a line', () => {
     const fmt = (p: number) => formatTaka(p);
     expect(describeValues(transport, { from: 'Mirpur', to: 'Farmgate', fare: 3_000, people: 2 }, fmt)).toBe('Mirpur → Farmgate · 2 people');
-    expect(describeValues(groceries, { quantity: '2', unit: 'kg', unit_price: 6_000, shop: 'Shwapno' }, fmt)).toBe('2 kg × ৳ 60 · Shwapno');
+    expect(describeValues(groceries, { quantity: '2', unit: 'kg', unit_price: 6_000, shop: 'Shwapno' }, fmt)).toBe('2 kg × ৳\u200960 · Shwapno');
   });
 });
 
@@ -215,5 +215,30 @@ describe('ledger', () => {
     expect(limitFor(list, 'c1', '2027-01-01')?.limit).toBe(600_000);
     expect(limitFor(list, 'c1', '2027-02-01')).toBeNull();
     expect(limitFor(list, 'c1', '2026-09-01')).toBeNull();
+  });
+});
+
+import { dueDates, nextOccurrence, occurrences, describeSchedule } from '../index';
+
+describe('schedules', () => {
+  it('monthly on the 31st falls on the last day of short months', () => {
+    const s = { freq: 'monthly' as const, day: 31, startDate: '2027-01-01' };
+    expect(occurrences(s, '2027-01-01', '2027-04-30')).toEqual(['2027-01-31', '2027-02-28', '2027-03-31', '2027-04-30']);
+    expect(describeSchedule(s)).toBe('Last day of every month');
+  });
+  it('weekly on a weekday', () => {
+    const s = { freq: 'weekly' as const, weekday: 6, startDate: '2026-12-01' };
+    expect(occurrences(s, '2026-12-01', '2026-12-15')).toEqual(['2026-12-05', '2026-12-12']);
+    expect(nextOccurrence(s, '2026-12-05')).toBe('2026-12-12');
+  });
+  it('every N days from the start', () => {
+    const s = { freq: 'every_n_days' as const, everyDays: 10, startDate: '2026-12-01' };
+    expect(occurrences(s, '2026-11-01', '2026-12-31')).toEqual(['2026-12-01', '2026-12-11', '2026-12-21', '2026-12-31']);
+  });
+  it('due dates start after the last handled date', () => {
+    const s = { freq: 'monthly' as const, day: 5, startDate: '2026-10-01' };
+    expect(dueDates(s, null, '2026-12-10')).toEqual(['2026-11-05', '2026-12-05']); // looks back 60 days at most
+    expect(dueDates(s, '2026-11-05', '2026-12-10')).toEqual(['2026-12-05']);
+    expect(dueDates(s, '2026-12-05', '2026-12-10')).toEqual([]);
   });
 });

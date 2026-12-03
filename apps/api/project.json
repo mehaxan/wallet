@@ -3,7 +3,7 @@
   "$schema": "../../node_modules/nx/schemas/project-schema.json",
   "sourceRoot": "apps/api/src",
   "projectType": "application",
-  "tags": [],
+  "tags": ["scope:api", "type:app"],
   "targets": {
     "prune-lockfile": {
       "dependsOn": [
@@ -81,7 +81,8 @@
         "env": {
           "...": true,
           "NODE_OPTIONS": "--experimental-vm-modules"
-        }
+        },
+        "runInBand": true
       },
       "dependsOn": [
         "stamp-version"
@@ -101,8 +102,17 @@
       ]
     },
     "typecheck": {
+      "executor": "nx:run-commands",
       "dependsOn": [
         "stamp-version"
+      ],
+      "options": {
+        "command": "tsc -p apps/api/tsconfig.app.json --noEmit"
+      },
+      "cache": true,
+      "inputs": [
+        "default",
+        "^default"
       ]
     },
     "lint": {

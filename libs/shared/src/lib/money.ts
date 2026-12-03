@@ -10,7 +10,7 @@
 export type Poisha = number;
 
 export const TAKA = '৳';
-export const THIN_SPACE = ' ';
+export const THIN_SPACE = '\u2009';
 export const MINUS = '−';
 
 const groupInt = new Intl.NumberFormat('en-IN', { maximumFractionDigits: 0 });
@@ -31,7 +31,7 @@ export function parseTaka(input: string | number | null | undefined): Poisha | n
   if (input === null || input === undefined) return null;
   let s = String(input).trim();
   if (!s) return null;
-  s = s.replace(/[৳\s ,]/g, '').replace(/−/g, '-');
+  s = s.replace(/[৳\s\u2009,]/g, '').replace(/−/g, '-');
   const m = /^(-)?(\d+)(?:\.(\d{0,2}))?$/.exec(s);
   if (!m) return null;
   const sign = m[1] ? -1 : 1;
