@@ -38,3 +38,7 @@ version.generated.ts
 
 # Local agent worktrees
 .claude/worktrees/
+
+# Playwright
+test-results/
+playwright-report/

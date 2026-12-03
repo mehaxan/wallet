@@ -42,6 +42,8 @@ pnpm nx serve web                          # web on :4200, API on :3000 (proxied
 pnpm nx run-many -t lint typecheck test build
 pnpm nx test api                           # integration tests (needs the db; uses wallet_test)
 pnpm exec drizzle-kit generate --config apps/api/drizzle.config.ts   # after a schema change
+# Browser smoke test (empty database, see playwright.config.ts):
+E2E_SETUP_TOKEN=e2e-token pnpm exec playwright test
 ```
 
 ## Commits and versions
