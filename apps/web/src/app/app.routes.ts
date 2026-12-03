@@ -15,15 +15,17 @@ const signedIn: CanActivateFn = async () => {
 
 const setupDone: CanActivateFn = async () => {
   const s = inject(Session);
+  const router = inject(Router);
   await s.ready();
-  return s.me()?.household?.setupCompleted ? true : inject(Router).parseUrl('/welcome');
+  return s.me()?.household?.setupCompleted ? true : router.parseUrl('/welcome');
 };
 
 /** Auth screens: once fully signed in, go home instead. */
 const signedOut: CanActivateFn = async () => {
   const s = inject(Session);
+  const router = inject(Router);
   await s.ready();
-  return s.state() === 'ready' ? inject(Router).parseUrl(s.home()) : true;
+  return s.state() === 'ready' ? router.parseUrl(s.home()) : true;
 };
 
 const page = (path: string, load: Route['loadComponent'], extra: Partial<Route> = {}): Route => ({ path, loadComponent: load, ...extra });
