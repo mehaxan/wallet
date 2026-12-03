@@ -39,4 +39,4 @@ outside the server and the Drive account (a password manager plus one printed co
 
 - **More › Backup and export** shows the last runs with status and size.
 - A failed run is logged as `Backup failed: …` in the Railway logs and shows as failed in the app.
-- Test a restore every few months on staging (see [restore.md](restore.md)). A backup you never restored is a guess.
+- Test a restore every few months into a throwaway local database (see [restore.md](restore.md)). A backup you never restored is a guess.

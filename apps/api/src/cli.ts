@@ -2,7 +2,7 @@
  * Server commands, run in the Railway shell or locally:
  *   node dist/apps/api/main.js migrate
  *   node dist/apps/api/main.js reset-owner --email owner@example.com
- *   node dist/apps/api/main.js seed-sample --years 5        (staging and performance tests only)
+ *   node dist/apps/api/main.js seed-sample --years 5        (local and performance tests only)
  *   node dist/apps/api/main.js import --file export.zip      (into an empty database)
  *   node dist/apps/api/main.js backup                        (run one backup now)
  */

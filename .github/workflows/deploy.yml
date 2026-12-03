@@ -1,16 +1,11 @@
 name: Deploy
 
-# Staging follows main; production follows release tags (v*).
+# One environment: production deploys from release tags (v*) cut by release-please,
+# or by hand from the Actions tab.
 on:
   push:
-    branches: [main]
     tags: ['v*']
   workflow_dispatch:
-    inputs:
-      environment:
-        description: staging or production
-        required: true
-        default: staging
 
 permissions:
   contents: read
@@ -22,10 +17,10 @@ concurrency:
 jobs:
   deploy:
     runs-on: ubuntu-latest
-    environment: ${{ github.event.inputs.environment || (startsWith(github.ref, 'refs/tags/v') && 'production' || 'staging') }}
+    environment: production
     env:
       RAILWAY_TOKEN: ${{ secrets.RAILWAY_TOKEN }}
-      TARGET: ${{ github.event.inputs.environment || (startsWith(github.ref, 'refs/tags/v') && 'production' || 'staging') }}
+      TARGET: production
     steps:
       - uses: actions/checkout@v5
       - name: Skip when Railway is not configured

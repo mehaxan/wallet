@@ -73,7 +73,7 @@ D1 to D23 came from the requirements and design work; D24 to D38 came from the g
 | D24 | Three build phases replace P1 to P5: Onboarding (v0.1.0), Recording (v0.2.0), Reporting (v1.0.0), plus an unscheduled Later milestone (section 8) | Decided |
 | D25 | Semantic versioning with Conventional Commits and release-please; the version and build SHA show in More › About and on the sign-in footer, the API reports its version at /api/health, and the installed app offers "New version available · Reload" (section 7) | Decided |
 | D26 | Nx monorepo: apps/web (Angular PWA), apps/api (NestJS), libs/shared (types, money and date helpers) | Decided |
-| D27 | Two Railway environments: staging deploys every merge to main with sample data; production deploys release tags and holds the only real data | Decided |
+| D27 | One Railway environment, production, deployed from release tags. Staging was dropped (2026-12-03); changes are tested locally first | Decided |
 | D28 | No email service in v1. The first Owner is created with a one-time SETUP_TOKEN; the Member joins by an invite link shared by hand; recovery uses 10 one-time backup codes, an Owner reset of the Member, and a server command for the Owner. Passkeys stay in Later (answers Q11) | Decided |
 | D29 | Every record is visible to every household member; private records (FR-HHD-6) are dropped (answers Q3) | Decided |
 | D30 | Soft category budgets on the calendar month, with a household month-start day for salary-based months (answers Q4 and Q5) | Decided |
@@ -330,7 +330,7 @@ Clients talk only to the API; Drive receives encrypted dumps and document files.
 | Database | Postgres on Railway | Strong for money and reporting queries |
 | Files and backups | Google Drive via the Drive API, encrypted before upload | You keep a copy outside the host |
 | Auth | Email and password, TOTP, optional passkeys | Covers a two-person household |
-| CI and deploy | GitHub Actions to Railway: staging on every merge to main, production on release tags (D27) | Matches how your other apps ship |
+| CI and deploy | GitHub Actions to Railway: production on release tags (D27) | Matches how your other apps ship |
 | Repository | Public GitHub repo, Nx monorepo with apps/web, apps/api and libs/shared (D26) | One version, one CI, affected-only builds |
 | Versioning | Conventional Commits, release-please, semantic versions (D25) | Every running build can say exactly what it is |
 
@@ -344,7 +344,7 @@ The build runs in three phases, each a GitHub milestone. Each phase must pass it
 
 | Phase | Version | Delivers | Gate |
 | --- | --- | --- | --- |
-| Onboarding | v0.1.0 | Monorepo, CI, versioning, staging and production on Railway, design system in Angular, app shell, PWA install, first-owner setup, sign-in with TOTP and backup codes, recovery, Member invite, sessions, first-run setup, accounts, categories, items and category fields | Both members sign in on their own phones with 2FA; accounts, opening balances and categories are set up in production; About shows the released version |
+| Onboarding | v0.1.0 | Monorepo, CI, versioning, production on Railway, design system in Angular, app shell, PWA install, first-owner setup, sign-in with TOTP and backup codes, recovery, Member invite, sessions, first-run setup, accounts, categories, items and category fields | Both members sign in on their own phones with 2FA; accounts, opening balances and categories are set up in production; About shows the released version |
 | Recording | v0.2.0 | Cart entry, transfers, reconcile cash, templates (single, multi-entry, recurring), split entries, budgets, Home and Activity, entry detail, history and activity log, search, offline queue, real-time sync, full export, nightly encrypted backups | Two weeks of real daily use by both members, a typical expense in 10 seconds or less, zero lost or duplicated entries, a successful restore from backup |
 | Reporting | v1.0.0 | Month overview and savings rate, desktop dashboard, trends and net worth, weekly review, reports by category, account, user, item and context with PDF and CSV, web-push reminders and budget alerts, light theme, performance with 5 years of data | A full month closed with the weekly review and a monthly report; dashboard under 2 s on 4G with 5 years of seeded data |
 | Later | 1.x | Goals, item price trends and products, receipt photos, projects, tax, documents, loans and dues, budget copy and rollover, save-first prompt, streaks, passkeys | Planned one at a time after v1.0.0 |

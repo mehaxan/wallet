@@ -19,7 +19,7 @@ function rng(seed: number) {
 }
 
 /**
- * A fictional household with realistic entries, for staging and the
+ * A fictional household with realistic entries, for local testing and the
  * performance gate (NFR-PRF-2): about 20 entries a day across two members
  * and every account type. Never real data.
  */

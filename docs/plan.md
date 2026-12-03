@@ -11,7 +11,7 @@ Three phases, each a GitHub milestone with an exit gate, plus an unscheduled Lat
 
 ## Onboarding (v0.1.0)
 
-Get the household set up. Monorepo, CI, semantic versioning, staging and production on Railway, the design system in Angular, app shell and PWA, first-owner setup, sign-in with TOTP and backup codes, recovery, Member invite, sessions, first-run setup, accounts, categories, items and category fields.
+Get the household set up. Monorepo, CI, semantic versioning, production on Railway, the design system in Angular, app shell and PWA, first-owner setup, sign-in with TOTP and backup codes, recovery, Member invite, sessions, first-run setup, accounts, categories, items and category fields.
 
 Gate: both members sign in on their own phones with 2FA; accounts, opening balances and categories are set up in production; More › About shows the released version.
 
@@ -21,7 +21,7 @@ Gate: both members sign in on their own phones with 2FA; accounts, opening balan
 | #2 | CI on GitHub Actions: lint, test, build, secret scan, commit-title check | chore, infra, must | #1 |
 | #3 | Semantic versioning with release-please (CHANGELOG, tags, GitHub releases) | chore, infra, must | #2 |
 | #4 | Show the app version in More › About and the sign-in footer; API version at /api/health | feature, web, api, must | #3, #11 |
-| #5 | Deploy to Railway: staging on main, production on release tags | chore, infra, must | #2, #6 |
+| #5 | Deploy to Railway: production on release tags | chore, infra, must | #2, #6 |
 | #6 | Database foundation: migrations and the sync-ready base columns | chore, data, api, must | #1 |
 | #7 | Household scoping on every query, with automated tenancy tests | chore, api, data, must | #6, #13 |
 | #8 | Change log: record every field change with who and when | chore, api, data, must | #6 |

@@ -19,7 +19,7 @@ See [docs/plan.md](docs/plan.md) for the issue map and [docs/srs.md](docs/srs.md
 
 ## Stack
 
-Nx monorepo: Angular PWA (`apps/web`), NestJS API (`apps/api`), shared types and money/date helpers (`libs/shared`), Postgres, deployed to Railway (staging on `main`, production on release tags). The design system lives in [`design/system`](design/system/README.md).
+Nx monorepo: Angular PWA (`apps/web`), NestJS API (`apps/api`), shared types and money/date helpers (`libs/shared`), Postgres, deployed to Railway (one production environment, deployed from release tags). The design system lives in [`design/system`](design/system/README.md).
 
 ## Versioning
 

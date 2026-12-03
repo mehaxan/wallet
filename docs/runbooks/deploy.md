@@ -3,21 +3,20 @@
 One Docker image (see `Dockerfile`) serves the API and the built web app on one origin. Railway runs it with
 `railway.json` (health check `/api/health`).
 
-| Environment | Deploys from | Database |
-| --- | --- | --- |
-| staging | every push to `main` | its own Postgres, sample data allowed (`seed-sample`) |
-| production | release tags `v*` created by release-please | its own Postgres, nightly encrypted backups |
+There is one environment, `production`. It deploys from release tags `v*` created by release-please (or by
+hand from **Actions › Deploy › Run workflow**). It has its own Postgres with nightly encrypted backups.
+Merging to `main` does not deploy; test locally first (`pnpm nx serve api`, `pnpm nx serve web`, the e2e smoke test).
 
 ## One-time Railway setup
 
-1. Create a project with two environments, `staging` and `production`. In each, add a **Postgres** service (18 at the time of writing; the image's `pg_dump` must be at least the server's major version)
+1. Create a project with one environment, `production`. Add a **Postgres** service (18 at the time of writing; the image's `pg_dump` must be at least the server's major version)
    and a service named `wallet` from this repo, with automatic deploys **off** (GitHub Actions deploys).
-2. Variables for `wallet` in each environment (see `.env.example`): `DATABASE_URL` (reference the Postgres
+2. Variables for `wallet` (see `.env.example`): `DATABASE_URL` (reference the Postgres
    service), `APP_URL`, `SETUP_TOKEN` (until setup is done), `TOTP_ENCRYPTION_KEY`, `VAPID_PUBLIC_KEY`,
-   `VAPID_PRIVATE_KEY`, and in production the backup variables from [backup.md](backup.md).
-3. Create a project token for each environment and save it in GitHub as the `RAILWAY_TOKEN` secret of the
-   GitHub environments `staging` and `production`. Set the `APP_URL` variable on each GitHub environment so
-   the workflow can wait for `/api/health`.
+   `VAPID_PRIVATE_KEY`, and the backup variables from [backup.md](backup.md).
+3. Create a project token for `production` and save it in GitHub as the `RAILWAY_TOKEN` secret of the
+   GitHub environment `production`. Set the `APP_URL` variable on that GitHub environment so the workflow can
+   wait for `/api/health`.
 
 ## Releasing
 
@@ -29,11 +28,11 @@ To force old clients to reload after a breaking API change, set `MIN_CLIENT_VERS
 
 ## Rolling back
 
-Redeploy the previous tag: **Actions › Deploy › Run workflow** on the old tag with `production`, or use
+Redeploy the previous tag: **Actions › Deploy › Run workflow** on the old tag, or use
 Railway's rollback on the service. Migrations only move forward, so a rollback across a migration needs a
 restore (see [restore.md](restore.md)).
 
 ## Performance check
 
-On staging: `railway run --service wallet --environment staging node main.js seed-sample --years 5`, then
-check that Home, Activity and Reports stay fast (NFR-PRF).
+Locally, against a throwaway database: `node dist/apps/api/main.js seed-sample --years 5`, then check that
+Home, Activity and Reports stay fast (NFR-PRF). Never run `seed-sample` against production.
