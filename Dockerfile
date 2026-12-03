@@ -20,8 +20,9 @@ COPY --from=build /app/dist/apps/api/package.json /app/dist/apps/api/pnpm-lock.y
 RUN pnpm install --prod --frozen-lockfile
 
 FROM node:24-alpine
-# pg_dump for encrypted backups (NFR-BKP-1); must match the server's major version.
-RUN apk add --no-cache postgresql17-client tini
+# pg_dump for encrypted backups (NFR-BKP-1). It must be at least the server's major version
+# (Railway runs Postgres 18); a newer pg_dump also dumps older servers.
+RUN apk add --no-cache postgresql18-client tini
 WORKDIR /app/api
 ENV NODE_ENV=production PORT=3000
 COPY --from=deps /app/node_modules ./node_modules

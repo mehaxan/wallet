@@ -34,7 +34,10 @@ jobs:
           if [ -z "$RAILWAY_TOKEN" ]; then echo "RAILWAY_TOKEN is not set for $TARGET; skipping."; echo "skip=true" >> "$GITHUB_OUTPUT"; fi
       - name: Deploy to Railway
         if: steps.check.outputs.skip != 'true'
-        run: npx --yes @railway/cli@latest up --ci --service wallet --environment "$TARGET"
+        run: |
+          # A CLI upload has no git metadata: pass the commit so the app can show it (FR-VER-2).
+          npx --yes @railway/cli@latest variable set --service wallet --environment "$TARGET" --skip-deploys "SOURCE_COMMIT=${GITHUB_SHA::7}"
+          npx --yes @railway/cli@latest up --ci --service wallet --environment "$TARGET"
       - name: Wait for health
         if: steps.check.outputs.skip != 'true' && vars.APP_URL != ''
         run: |

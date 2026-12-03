@@ -10,7 +10,7 @@ One Docker image (see `Dockerfile`) serves the API and the built web app on one 
 
 ## One-time Railway setup
 
-1. Create a project with two environments, `staging` and `production`. In each, add a **Postgres 17** service
+1. Create a project with two environments, `staging` and `production`. In each, add a **Postgres** service (18 at the time of writing; the image's `pg_dump` must be at least the server's major version)
    and a service named `wallet` from this repo, with automatic deploys **off** (GitHub Actions deploys).
 2. Variables for `wallet` in each environment (see `.env.example`): `DATABASE_URL` (reference the Postgres
    service), `APP_URL`, `SETUP_TOKEN` (until setup is done), `TOTP_ENCRYPTION_KEY`, `VAPID_PUBLIC_KEY`,
