@@ -1,0 +1,8 @@
+/* Onboarding and settings screens. */
+.wl-break { overflow-wrap: anywhere; word-break: break-word; }
+.wl-steps-list { margin: 0; padding-left: var(--space-5); color: var(--ink-muted); }
+.wl-auth label.wl-row, .wl-sheet label.wl-row { font-weight: 600; cursor: pointer; }
+.wl-auth input[type="checkbox"] { width: 20px; height: 20px; accent-color: var(--brand); }
+div.wl-menu { cursor: default; }
+div.wl-menu:hover { background: var(--surface-100); }
+input[type="time"].wl-btn { min-width: 112px; }
