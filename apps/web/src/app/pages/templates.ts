@@ -94,7 +94,7 @@ export class TemplatesPage {
   /** Entries ready to save as they are, or null when one needs an amount or account. */
   private lines(t: Template): LineDraft[] | null {
     const last = localStorage.getItem(LAST_ACCOUNT_KEY);
-    const fallback = this.store.accounts().find((a) => a.id === last)?.id ?? this.store.accounts()[0]?.id ?? null;
+    const fallback = this.store.accounts().find((a) => a.id === last)?.id ?? this.store.moneyAccounts()[0]?.id ?? null;
     const out: LineDraft[] = [];
     for (const e of t.entries) {
       const accountId = e.accountId ?? fallback;

@@ -26,8 +26,15 @@ interface Part {
         <label for="s-account">Paid from</label>
         <div class="wl-field-box">
           <select #sa id="s-account" class="wl-native" (change)="accountId.set(sa.value)">
-            @for (a of store.accounts(); track a.id) {
+            @for (a of store.moneyAccounts(); track a.id) {
               <option [value]="a.id" [selected]="a.id === account()">{{ a.name }}</option>
+            }
+            @if (store.loans().length) {
+              <optgroup label="Loans and dues">
+                @for (a of store.loans(); track a.id) {
+                  <option [value]="a.id" [selected]="a.id === account()">{{ a.name }}</option>
+                }
+              </optgroup>
             }
           </select>
         </div>
@@ -83,7 +90,7 @@ export class SplitPage {
   readonly error = signal<string | null>(null);
   private loaded = false;
 
-  readonly account = computed(() => this.accountId() ?? this.store.accounts()[0]?.id ?? null);
+  readonly account = computed(() => this.accountId() ?? this.store.moneyAccounts()[0]?.id ?? null);
   readonly categoryOptions = computed(() => {
     const kind = this.kind() === 'income' ? 'income' : 'expense';
     const cats = this.store.categories();

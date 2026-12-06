@@ -56,6 +56,8 @@ export const appRoutes: Route[] = [
       page('templates', () => import('./pages/templates').then((m) => m.TemplatesPage), { title: 'Templates · Wallet' }),
       page('templates/:id', () => import('./pages/template-edit').then((m) => m.TemplateEditPage), { title: 'Template · Wallet' }),
       page('accounts', () => import('./pages/accounts').then((m) => m.AccountsPage), { title: 'Accounts · Wallet' }),
+      page('loans', () => import('./pages/loans').then((m) => m.LoansPage), { title: 'Loans · Wallet' }),
+      page('loans/:id', () => import('./pages/loan').then((m) => m.LoanPage), { title: 'Loan · Wallet' }),
       page('accounts/:id/count', () => import('./pages/reconcile').then((m) => m.ReconcilePage), { title: 'Count cash · Wallet' }),
       page('more', () => import('./pages/more').then((m) => m.MorePage), { title: 'More · Wallet' }),
       page('more/sync', () => import('./pages/sync-queue').then((m) => m.SyncQueuePage), { title: 'Waiting to sync · Wallet' }),

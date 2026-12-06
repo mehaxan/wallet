@@ -35,7 +35,7 @@ export interface Member {
   joinedAt: string;
 }
 
-export const ACCOUNT_TYPES = ['cash', 'bank', 'mobile_wallet', 'debit_card', 'credit_card', 'savings'] as const;
+export const ACCOUNT_TYPES = ['cash', 'bank', 'mobile_wallet', 'debit_card', 'credit_card', 'savings', 'loan'] as const;
 export type AccountType = (typeof ACCOUNT_TYPES)[number];
 
 export const ACCOUNT_TYPE_LABELS: Record<AccountType, string> = {
@@ -45,11 +45,24 @@ export const ACCOUNT_TYPE_LABELS: Record<AccountType, string> = {
   debit_card: 'Debit card',
   credit_card: 'Credit card',
   savings: 'Savings / DPS',
+  loan: 'Loan or due',
 };
+
+/** Account types money is kept in; loans are managed on their own screen (FR-ACC-5). */
+export const MONEY_ACCOUNT_TYPES = ACCOUNT_TYPES.filter((t) => t !== 'loan');
 
 /** A credit card balance is what is owed: a liability (D31). */
 export function isLiability(type: AccountType): boolean {
   return type === 'credit_card';
+}
+
+/**
+ * A loan or due with one person or shop (FR-ACC-5). Its balance is signed:
+ * positive = they owe you, negative = you owe them. Lending and repayments
+ * are transfers; buying on credit is an expense paid from the loan.
+ */
+export function isLoan(type: AccountType): boolean {
+  return type === 'loan';
 }
 
 export interface Account extends SyncedRow {

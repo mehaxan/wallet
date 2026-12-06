@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, Component, computed, effect, inject, signal } from '@angular/core';
 import { Router } from '@angular/router';
-import { ACCOUNT_TYPE_LABELS, ACCOUNT_TYPES, isLiability, parseTaka, todayLocal, type AccountType } from '@wallet/shared';
+import { ACCOUNT_TYPE_LABELS, isLiability, MONEY_ACCOUNT_TYPES, parseTaka, todayLocal, type AccountType } from '@wallet/shared';
 import { errorText, uuid } from '../core/api';
 import { Session } from '../core/session';
 import { Store } from '../core/store';
@@ -140,7 +140,7 @@ export class WelcomePage {
   private readonly toasts = inject(Toasts);
   readonly days = Array.from({ length: 28 }, (_, i) => i + 1);
   readonly weekdays = WEEKDAYS;
-  readonly types = ACCOUNT_TYPES;
+  readonly types = MONEY_ACCOUNT_TYPES;
   readonly labels = ACCOUNT_TYPE_LABELS;
   readonly step = signal(1);
   readonly busy = signal(false);
@@ -188,7 +188,7 @@ export class WelcomePage {
   }
 
   iconFor(t: AccountType): string {
-    return ({ cash: 'cash', bank: 'bank', mobile_wallet: 'phone', debit_card: 'card', credit_card: 'card', savings: 'savings' } as const)[t];
+    return ({ cash: 'cash', bank: 'bank', mobile_wallet: 'phone', debit_card: 'card', credit_card: 'card', savings: 'savings', loan: 'handshake' } as const)[t];
   }
 
   private async run(fn: () => Promise<void>): Promise<void> {

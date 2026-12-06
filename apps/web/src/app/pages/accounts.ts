@@ -1,12 +1,12 @@
 import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { ACCOUNT_TYPE_LABELS, ACCOUNT_TYPES, formatDay, isLiability, parseTaka, poishaToInput, todayLocal, type Account, type AccountType } from '@wallet/shared';
+import { ACCOUNT_TYPE_LABELS, formatDay, isLiability, loanTotals, MONEY_ACCOUNT_TYPES, parseTaka, poishaToInput, todayLocal, type Account, type AccountType } from '@wallet/shared';
 import { errorText, uuid } from '../core/api';
 import { Store } from '../core/store';
 import { Toasts } from '../core/ui-state';
 import { TakaPipe, WlAppBar, WlEmpty, WlIcon, WlSheet, WlSwitch } from '../ui/ui';
 
-const TYPE_ICON: Record<AccountType, string> = { cash: 'cash', bank: 'bank', mobile_wallet: 'phone', debit_card: 'card', credit_card: 'card', savings: 'savings' };
+const TYPE_ICON: Record<AccountType, string> = { cash: 'cash', bank: 'bank', mobile_wallet: 'phone', debit_card: 'card', credit_card: 'card', savings: 'savings', loan: 'handshake' };
 
 /** Accounts with balances and net worth (FR-ACC-1, FR-ACC-2). */
 @Component({
@@ -20,7 +20,7 @@ const TYPE_ICON: Record<AccountType, string> = { cash: 'cash', bank: 'bank', mob
     <div class="wl-card">
       <span class="wl-card-label">Net worth</span>
       <span class="wl-amount wl-amount-lg">{{ netWorth() | taka }}</span>
-      <span class="wl-card-delta">What you have, minus card balances owed.</span>
+      <span class="wl-card-delta">What you have and are owed, minus card balances and loans you owe.</span>
     </div>
 
     @for (g of groups(); track g.type) {
@@ -46,6 +46,22 @@ const TYPE_ICON: Record<AccountType, string> = { cash: 'cash', bank: 'bank', mob
       <wl-empty icon="wallet" title="No accounts yet" body="Add the places money lives: cash, a bank account, bKash or Nagad, cards, savings.">
         <button type="button" class="wl-btn wl-btn-primary" (click)="openNew()">Add account</button>
       </wl-empty>
+    }
+
+    @if (store.loans().length) {
+      <section class="wl-section">
+        <div class="wl-section-head"><span class="wl-section-title">Loans and dues</span></div>
+        <div class="wl-menu-list">
+          <a class="wl-menu" routerLink="/loans">
+            <span class="wl-menu-icon"><wl-icon name="handshake" /></span>
+            <span class="wl-menu-main">
+              <span class="wl-menu-title">Loans</span>
+              <span class="wl-menu-sub">Owed to you {{ loanSum().owedToYou | taka }} · you owe {{ loanSum().youOwe | taka }}</span>
+            </span>
+            <span class="wl-amount">{{ loanSum().net | taka }}</span>
+          </a>
+        </div>
+      </section>
     }
 
     @if (archived().length) {
@@ -104,7 +120,7 @@ const TYPE_ICON: Record<AccountType, string> = { cash: 'cash', bank: 'bank', mob
 export class AccountsPage {
   readonly store = inject(Store);
   private readonly toasts = inject(Toasts);
-  readonly types = ACCOUNT_TYPES;
+  readonly types = MONEY_ACCOUNT_TYPES;
   readonly today = todayLocal();
 
   readonly editing = signal(false);
@@ -119,9 +135,10 @@ export class AccountsPage {
   readonly showArchived = signal(false);
 
   readonly liability = computed(() => isLiability(this.type()));
-  readonly groups = computed(() => ACCOUNT_TYPES.map((t) => ({ type: t, label: ACCOUNT_TYPE_LABELS[t], accounts: this.store.accounts().filter((a) => a.type === t) })).filter((g) => g.accounts.length));
-  readonly archived = computed(() => this.store.accountsAll().filter((a) => a.archived));
+  readonly groups = computed(() => MONEY_ACCOUNT_TYPES.map((t) => ({ type: t, label: ACCOUNT_TYPE_LABELS[t], accounts: this.store.accounts().filter((a) => a.type === t) })).filter((g) => g.accounts.length));
+  readonly archived = computed(() => this.store.accountsAll().filter((a) => a.archived && a.type !== 'loan'));
   readonly netWorth = computed(() => this.store.accounts().reduce((s, a) => s + this.balance(a), 0));
+  readonly loanSum = computed(() => loanTotals(this.store.loans().map((a) => this.balance(a))));
 
   balance(a: Account): number {
     return this.store.balances().get(a.id) ?? a.openingBalance;

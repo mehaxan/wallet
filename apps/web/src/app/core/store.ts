@@ -78,6 +78,10 @@ export class Store {
   readonly lastSyncedAt = signal<string | null>(null);
 
   readonly accounts = computed(() => this.accountsAll().filter((a) => !a.archived).sort(byOrder));
+  /** Where money is kept: what the account pickers offer. Loans live on their own screen (FR-ACC-5). */
+  readonly moneyAccounts = computed(() => this.accounts().filter((a) => a.type !== 'loan'));
+  /** Loans and dues, open or settled, not archived. */
+  readonly loans = computed(() => this.accounts().filter((a) => a.type === 'loan'));
   readonly categories = computed(() => this.categoriesAll().filter((c) => !c.archived).sort(byOrder));
   readonly items = computed(() => this.itemsAll().filter((i) => !i.archived).sort((a, b) => a.name.localeCompare(b.name)));
   readonly templates = computed(() => this.templatesAll().filter((t) => !t.archived).sort((a, b) => a.name.localeCompare(b.name)));

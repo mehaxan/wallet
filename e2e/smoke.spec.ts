@@ -70,6 +70,43 @@ test('set up, add a cart, work offline', async ({ page, context }) => {
   await expect.poll(async () => (await server()).transactions.length, { timeout: 30_000 }).toBe(3);
   expect(Object.values((await server()).balances)).toContain(207_000);
 
+  // Loans and dues (FR-ACC-5): lend, get some back, buy on credit at a shop.
+  await page.goto('/more');
+  await btn(/^Loans and dues/).click();
+  await page.waitForURL('**/loans');
+  await btn('Add a loan or due').click();
+  await page.fill('#l-name', 'Friend');
+  await btn('Save').click();
+  await page.waitForURL(/\/loans\/[0-9a-f-]{36}$/);
+  await btn(/^I gave money/).click();
+  await page.fill('#amount', '500');
+  await btn(/^Save/).click();
+  await expect(page.getByText('Friend owes you')).toBeVisible();
+  await btn(/^I got money/).click();
+  await page.fill('#amount', '200');
+  await btn(/^Save/).click();
+  await expect(page.locator('.wl-card .wl-amount-lg')).toHaveText('৳ 300');
+  await page.goto('/loans');
+  await page.getByRole('button', { name: 'New loan or due' }).click();
+  await page.fill('#l-name', 'Corner shop');
+  await btn('I owe them').click();
+  await page.fill('#l-open', '100');
+  await btn('Save').click();
+  await page.waitForURL(/\/loans\/[0-9a-f-]{36}$/);
+  await btn(/^On credit/).click();
+  await btn('Food').click();
+  await btn('Eating out').click();
+  await page.fill('#amount', '50');
+  await btn(/^Save/).click();
+  await expect(page.getByText('You owe Corner shop')).toBeVisible();
+  await expect(page.locator('.wl-card .wl-amount-lg')).toHaveText('৳ 150');
+  await expect.poll(async () => Object.values((await server()).balances).sort((a, b) => a - b), { timeout: 30_000 }).toEqual([-15_000, 30_000, 177_000]);
+  // Loans stay out of the everyday account picker but count in net worth.
+  await page.goto('/add');
+  await expect(page.getByRole('group', { name: 'Account' })).not.toContainText('Friend');
+  await page.goto('/');
+  await expect(page.getByText('৳ 1,920').first()).toBeVisible();
+
   // The version is visible (FR-VER-1).
   await page.goto('/about');
   await expect(page.getByText(/^v\d+\.\d+\.\d+/).first()).toBeVisible();

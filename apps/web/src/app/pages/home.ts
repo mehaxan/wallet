@@ -1,7 +1,7 @@
 import { ChangeDetectionStrategy, Component, computed, inject } from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
 import {
-  addDays, daysBetween, daysLeft, dueDates, formatPeriod, isLiability, monthPeriod, shiftMonth, summarize, todayLocal, weekPeriod,
+  addDays, daysBetween, daysLeft, dueDates, formatPeriod, isLiability, loanTotals, monthPeriod, shiftMonth, summarize, todayLocal, weekPeriod,
   type Transaction,
 } from '@wallet/shared';
 import { Store } from '../core/store';
@@ -119,6 +119,13 @@ import { budgetLines, nearLimit, rolledSpend } from './reporting-util';
                 } @empty {
                   <a class="wl-btn" routerLink="/accounts">Add an account</a>
                 }
+                @if (loans(); as l) {
+                  <a class="wl-acct" role="listitem" routerLink="/loans">
+                    <span class="wl-acct-top"><wl-icon name="handshake" [size]="16" /> Loans</span>
+                    <wl-amount [value]="l.net" [colored]="false" />
+                    <span class="wl-caption">{{ l.open }} open</span>
+                  </a>
+                }
               </div>
             </section>
 
@@ -164,14 +171,20 @@ export class HomePage {
   readonly watch = computed(() => nearLimit(this.lines()).slice(0, 4));
   readonly hasBudgets = computed(() => this.lines().some((l) => l.limit));
 
-  readonly accounts = computed(() =>
+  private readonly allAccounts = computed(() =>
     this.store.accounts().map((a) => {
       const balance = this.store.balances().get(a.id) ?? a.openingBalance;
       const icon = a.type === 'cash' ? 'cash' : a.type === 'mobile_wallet' ? 'phone' : a.type === 'savings' ? 'savings' : a.type.includes('card') ? 'card' : 'bank';
-      return { id: a.id, name: a.name, balance, icon, owed: isLiability(a.type) && balance < 0 };
+      return { id: a.id, name: a.name, balance, icon, owed: isLiability(a.type) && balance < 0, loan: a.type === 'loan' };
     }),
   );
-  readonly netWorth = computed(() => this.accounts().reduce((s, a) => s + a.balance, 0));
+  readonly accounts = computed(() => this.allAccounts().filter((a) => !a.loan));
+  /** One tile for all loans; null when none is open. Net worth still counts them. */
+  readonly loans = computed(() => {
+    const t = loanTotals(this.allAccounts().filter((a) => a.loan).map((a) => a.balance));
+    return t.open ? t : null;
+  });
+  readonly netWorth = computed(() => this.allAccounts().reduce((s, a) => s + a.balance, 0));
 
   readonly due = computed(() => this.store.templates().filter((t) => t.schedule && !t.autoPost && dueDates(t.schedule, t.handledThrough, this.todayDate).length));
   readonly dueNames = computed(() => this.due().slice(0, 3).map((t) => t.name).join(', ') + (this.due().length > 3 ? '…' : ''));

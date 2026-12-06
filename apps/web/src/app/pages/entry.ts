@@ -70,8 +70,15 @@ const FIELD_LABELS: Record<string, string> = {
             <label for="e-account">{{ t.type === 'transfer' ? 'From' : 'Account' }}</label>
             <div class="wl-field-box">
               <select #eacc id="e-account" class="wl-native" (change)="accountId.set(eacc.value)">
-                @for (a of store.accounts(); track a.id) {
+                @for (a of store.moneyAccounts(); track a.id) {
                   <option [value]="a.id" [selected]="a.id === accountId()">{{ a.name }}</option>
+                }
+                @if (store.loans().length) {
+                  <optgroup label="Loans and dues">
+                    @for (a of store.loans(); track a.id) {
+                      <option [value]="a.id" [selected]="a.id === accountId()">{{ a.name }}</option>
+                    }
+                  </optgroup>
                 }
               </select>
             </div>
@@ -81,8 +88,15 @@ const FIELD_LABELS: Record<string, string> = {
               <label for="e-to">To</label>
               <div class="wl-field-box">
                 <select #eto id="e-to" class="wl-native" (change)="toAccountId.set(eto.value)">
-                  @for (a of store.accounts(); track a.id) {
+                  @for (a of store.moneyAccounts(); track a.id) {
                     <option [value]="a.id" [selected]="a.id === toAccountId()">{{ a.name }}</option>
+                  }
+                  @if (store.loans().length) {
+                    <optgroup label="Loans and dues">
+                      @for (a of store.loans(); track a.id) {
+                        <option [value]="a.id" [selected]="a.id === toAccountId()">{{ a.name }}</option>
+                      }
+                    </optgroup>
                   }
                 </select>
               </div>

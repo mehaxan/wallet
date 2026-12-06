@@ -16,6 +16,7 @@ import { VERSION_INFO } from '../version.generated';
       <div class="wl-section-head"><span class="wl-section-title">Money</span></div>
       <div class="wl-menu-list">
         <wl-menu-row icon="wallet" title="Accounts" subtitle="Balances, add and archive, count cash" (pressed)="go('/accounts')" />
+        <wl-menu-row icon="handshake" title="Loans and dues" [subtitle]="loansSub()" (pressed)="go('/loans')" />
         <wl-menu-row icon="repeat" title="Templates and recurring" subtitle="Rent, salary and other repeats" (pressed)="go('/templates')" />
         <wl-menu-row icon="budgets" title="Budgets" (pressed)="go('/budgets')" />
         <wl-menu-row icon="search" title="Search" subtitle="Find any entry" (pressed)="go('/search')" />
@@ -53,7 +54,6 @@ import { VERSION_INFO } from '../version.generated';
       <div class="wl-section-head"><span class="wl-section-title">Coming later</span></div>
       <div class="wl-menu-list">
         <wl-menu-row icon="goals" title="Goals" [later]="true" />
-        <wl-menu-row icon="handshake" title="Loans" [later]="true" />
         <wl-menu-row icon="receipt" title="Receipts and attachments" [later]="true" />
         <wl-menu-row icon="scale" title="Price tracking" [later]="true" />
         <wl-menu-row icon="file" title="Bangla language" [later]="true" />
@@ -76,6 +76,10 @@ export class MorePage {
   readonly familySub = computed(() => {
     const n = this.store.members().length;
     return n === 1 ? 'Just you · invite a Member' : `${n} people`;
+  });
+  readonly loansSub = computed(() => {
+    const open = this.store.loans().filter((a) => (this.store.balances().get(a.id) ?? a.openingBalance) !== 0).length;
+    return open ? `${open} open` : 'Lent, borrowed, shop dues';
   });
   readonly syncSub = computed(() => {
     const p = this.store.pendingCount();

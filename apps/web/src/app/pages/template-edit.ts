@@ -63,8 +63,15 @@ const WEEKDAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Frida
           <div class="wl-field-box">
             <select #ac [id]="'t-acc-' + i" class="wl-native" (change)="update(i, { accountId: ac.value })">
               <option value="" [selected]="!e.accountId">Ask each time</option>
-              @for (a of store.accounts(); track a.id) {
+              @for (a of store.moneyAccounts(); track a.id) {
                 <option [value]="a.id" [selected]="a.id === e.accountId">{{ a.name }}</option>
+              }
+              @if (store.loans().length) {
+                <optgroup label="Loans and dues">
+                  @for (a of store.loans(); track a.id) {
+                    <option [value]="a.id" [selected]="a.id === e.accountId">{{ a.name }}</option>
+                  }
+                </optgroup>
               }
             </select>
           </div>
@@ -75,8 +82,15 @@ const WEEKDAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Frida
             <div class="wl-field-box">
               <select #to [id]="'t-to-' + i" class="wl-native" (change)="update(i, { toAccountId: to.value })">
                 <option value="" [selected]="!e.toAccountId">Choose</option>
-                @for (a of store.accounts(); track a.id) {
+                @for (a of store.moneyAccounts(); track a.id) {
                   <option [value]="a.id" [selected]="a.id === e.toAccountId">{{ a.name }}</option>
+                }
+                @if (store.loans().length) {
+                  <optgroup label="Loans and dues">
+                    @for (a of store.loans(); track a.id) {
+                      <option [value]="a.id" [selected]="a.id === e.toAccountId">{{ a.name }}</option>
+                    }
+                  </optgroup>
                 }
               </select>
             </div>

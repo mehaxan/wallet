@@ -31,7 +31,7 @@ const synced = () => ({
 });
 
 export const roleEnum = pgEnum('role', ['owner', 'member']);
-export const accountTypeEnum = pgEnum('account_type', ['cash', 'bank', 'mobile_wallet', 'debit_card', 'credit_card', 'savings']);
+export const accountTypeEnum = pgEnum('account_type', ['cash', 'bank', 'mobile_wallet', 'debit_card', 'credit_card', 'savings', 'loan']);
 export const categoryKindEnum = pgEnum('category_kind', ['expense', 'income']);
 export const txnTypeEnum = pgEnum('txn_type', ['expense', 'income', 'transfer']);
 

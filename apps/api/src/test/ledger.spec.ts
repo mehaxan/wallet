@@ -90,6 +90,26 @@ describe('ledger (FR-TXN, FR-ACC, FR-CAT, FR-ITM-8/9, FR-TPL, FR-BUD)', () => {
     expect((await syncAll(h.client)).balances[card.id]).toBe(-500_000);
   });
 
+  it('loans and dues (FR-ACC-5): lending and repaying are transfers; buying on credit is the only spending', async () => {
+    const cash = await createAccount(h.client, { name: 'Cash', openingBalance: 1_000_000 });
+    const friend = await createAccount(h.client, { name: 'Friend', type: 'loan' });
+    const shop = await createAccount(h.client, { name: 'Corner shop', type: 'loan', openingBalance: -40_000 });
+    const groceries = await category(h.client, 'Groceries');
+    const lines = [
+      line({ type: 'transfer', accountId: cash.id, toAccountId: friend.id, amount: 200_000 }),
+      line({ type: 'transfer', accountId: friend.id, toAccountId: cash.id, amount: 50_000 }),
+      line({ accountId: shop.id, categoryId: groceries.id, amount: 12_000 }),
+      line({ type: 'transfer', accountId: cash.id, toAccountId: shop.id, amount: 30_000 }),
+    ];
+    await h.client.post('/transactions/batch', { localDate: D, lines }).expect(200);
+    const s = await syncAll(h.client);
+    expect(s.balances[friend.id]).toBe(150_000); // they owe you
+    expect(s.balances[shop.id]).toBe(-22_000); // you owe the shop
+    expect(s.balances[cash.id]).toBe(1_000_000 - 200_000 + 50_000 - 30_000);
+    const overview = await h.client.get(`/reports/overview?date=${D}`).expect(200);
+    expect(overview.body.totals).toMatchObject({ income: 0, expense: 12_000 });
+  });
+
   it('entries before the opening date are not counted twice', async () => {
     const cash = await createAccount(h.client, { openingBalance: 100_000, openingDate: '2026-12-02' });
     const g = await category(h.client, 'Groceries');

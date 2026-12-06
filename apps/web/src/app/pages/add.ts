@@ -36,14 +36,14 @@ const WHY_LABELS: Record<Why, string> = { need: 'Need', want: 'Want', emergency:
   <div class="wl-page">
     <wl-seg label="Entry type" [options]="typeOptions" [value]="kind()" (valueChange)="setKind($event)" />
 
-    @if (store.accounts().length === 0) {
+    @if (store.moneyAccounts().length === 0) {
       <p class="wl-caption">Add an account first in More › Accounts.</p>
     }
 
     <section class="wl-stack">
       <span class="wl-label">{{ kind() === 'transfer' ? 'From' : 'Account' }}</span>
       <div class="wl-accts" role="group" aria-label="Account">
-        @for (a of store.accounts(); track a.id) {
+        @for (a of pickable(); track a.id) {
           <button type="button" class="wl-acct" [class.is-on]="account() === a.id" [attr.aria-pressed]="account() === a.id" (click)="pickAccount(a.id)">
             <span class="wl-acct-top">{{ a.name }} @if (account() === a.id) {<wl-icon name="check" [size]="16" cls="wl-acct-check" />}</span>
             <span class="wl-amount">{{ store.balances().get(a.id) ?? 0 | taka }}</span>
@@ -56,9 +56,9 @@ const WHY_LABELS: Record<Why, string> = { need: 'Need', want: 'Want', emergency:
       <section class="wl-stack">
         <span class="wl-label">To</span>
         <div class="wl-accts" role="group" aria-label="To account">
-          @for (a of store.accounts(); track a.id) {
+          @for (a of pickable(); track a.id) {
             @if (a.id !== account()) {
-              <button type="button" class="wl-acct" [class.is-on]="toAccount() === a.id" [attr.aria-pressed]="toAccount() === a.id" (click)="toAccount.set(a.id)">
+              <button type="button" class="wl-acct" [class.is-on]="target() === a.id" [attr.aria-pressed]="target() === a.id" (click)="toAccount.set(a.id)">
                 <span class="wl-acct-top">{{ a.name }}</span>
                 <span class="wl-amount">{{ store.balances().get(a.id) ?? 0 | taka }}</span>
               </button>
@@ -205,6 +205,11 @@ export class AddPage {
   readonly template = input<string | undefined>(undefined);
   /** With ?template: the scheduled date this fills in; marked handled after saving. */
   readonly due = input<string | undefined>(undefined);
+  /** Prefill from the Loans screen: ?from=, ?to= (account ids), ?amt= (poisha), ?memo= (the note). */
+  readonly from = input<string | undefined>(undefined);
+  readonly to = input<string | undefined>(undefined);
+  readonly amt = input<string | undefined>(undefined);
+  readonly memo = input<string | undefined>(undefined);
 
   readonly typeOptions = TYPE_OPTIONS;
   readonly whyOptions = WHY_OPTIONS.map((w) => ({ value: w, label: WHY_LABELS[w] }));
@@ -237,7 +242,26 @@ export class AddPage {
   readonly account = computed(() => {
     const ids = new Set(this.store.accounts().map((a) => a.id));
     const a = this.accountId();
-    return a && ids.has(a) ? a : (this.store.accounts()[0]?.id ?? null);
+    return a && ids.has(a) ? a : (this.store.moneyAccounts()[0]?.id ?? null);
+  });
+
+  /**
+   * Where a transfer goes. Money coming back from a loan lands in the last-used
+   * money account unless another is picked.
+   */
+  readonly target = computed(() => {
+    const picked = this.toAccount();
+    if (picked) return picked;
+    const from = this.store.accountById().get(this.account() ?? '');
+    if (from?.type !== 'loan') return null;
+    const last = localStorage.getItem(LAST_ACCOUNT_KEY);
+    return this.store.moneyAccounts().find((a) => a.id === last)?.id ?? this.store.moneyAccounts()[0]?.id ?? null;
+  });
+
+  /** Money accounts, plus a loan when one is chosen (opened from the Loans screen). */
+  readonly pickable = computed(() => {
+    const chosen = new Set([this.account(), this.target()]);
+    return this.store.accounts().filter((a) => a.type !== 'loan' || chosen.has(a.id));
   });
 
   readonly groups = computed(() => this.store.categories().filter((c) => !c.parentId && c.kind === this.kindForCats()));
@@ -279,6 +303,21 @@ export class AddPage {
     effect(() => {
       const t = this.type();
       if (t === 'expense' || t === 'income' || t === 'transfer') untracked(() => this.setKind(t));
+    });
+    effect(() => {
+      const from = this.from();
+      const to = this.to();
+      const amount = Number(this.amt());
+      const note = this.memo();
+      untracked(() => {
+        if (from) this.accountId.set(from);
+        if (to) this.toAccount.set(to);
+        if (Number.isSafeInteger(amount) && amount > 0) this.amountText.set(poishaToInput(amount));
+        if (note) {
+          this.note.set(note);
+          this.more.set(true);
+        }
+      });
     });
     effect(() => {
       const id = this.template();
@@ -390,7 +429,7 @@ export class AddPage {
     const tags = this.tags().split(',').map((t) => t.trim()).filter(Boolean).slice(0, 10);
     const base = { id: uuid(), amount, accountId: account, note: this.note().trim() || null, tags };
     if (this.kind() === 'transfer') {
-      const to = this.toAccount();
+      const to = this.target();
       if (!to || to === account) return { error: 'Pick the account the money goes to' };
       const fee = parseTaka(this.feeText());
       if (this.feeText().trim() && (fee === null || fee < 0)) return { error: 'The fee is not a valid amount' };
@@ -453,7 +492,8 @@ export class AddPage {
     this.saving.set(true);
     try {
       const account = this.account();
-      if (account) localStorage.setItem(LAST_ACCOUNT_KEY, account);
+      // A loan is chosen on purpose each time; it never becomes the default account.
+      if (account && this.store.accountById().get(account)?.type !== 'loan') localStorage.setItem(LAST_ACCOUNT_KEY, account);
       const { ids } = await this.store.saveCart(lines, this.date());
       const tpl = this.template();
       const due = this.due();

@@ -1,7 +1,7 @@
 import {
   accountBalance, addDays, budgetState, computeTotal, daysLeft, describeValues, formatPeriod, formatShort, formatTaka,
   limitFor, monthPeriod, multiplyQuantity, netWorth, parseTaka, poishaToInput, shiftMonth, summarize, toLocalDate,
-  validateFieldValues, validateSchema, weekPeriod, type Account, type Budget, type FieldSchema, type Transaction,
+  validateFieldValues, validateSchema, weekPeriod, loanDirection, loanOpening, loanTotals, type Account, type Budget, type FieldSchema, type Transaction,
 } from '../index';
 
 describe('parseTaka', () => {
@@ -199,6 +199,37 @@ describe('ledger', () => {
     expect(s.income).toBe(50_000);
     expect(s.expense).toBe(20_000 + 1_850 + 500_000);
     expect(s.net).toBe(50_000 - 521_850);
+  });
+
+  describe('loans and dues', () => {
+    const friend: Account = { ...base, id: 'friend', name: 'Friend', type: 'loan', openingBalance: 0, openingDate: '2026-12-01', archived: false, sortOrder: 3 };
+    const shop: Account = { ...base, id: 'shop', name: 'Corner shop', type: 'loan', openingBalance: loanOpening(40_000, 'you_owe'), openingDate: '2026-12-01', archived: false, sortOrder: 4 };
+    const loanTxns = [
+      t({ type: 'transfer', amount: 200_000, toAccountId: 'friend' }), // lent from cash
+      t({ type: 'transfer', amount: 50_000, accountId: 'friend', toAccountId: 'cash' }), // part repaid
+      t({ type: 'expense', amount: 12_000, accountId: 'shop' }), // groceries on credit
+      t({ type: 'transfer', amount: 30_000, toAccountId: 'shop' }), // paid the shop
+    ];
+
+    it('lending, repayments and credit purchases move the signed balance', () => {
+      expect(accountBalance(friend, loanTxns)).toBe(150_000);
+      expect(accountBalance(shop, loanTxns)).toBe(-40_000 - 12_000 + 30_000);
+      expect(loanDirection(150_000)).toBe('owes_you');
+      expect(loanDirection(-1)).toBe('you_owe');
+      expect(loanDirection(0)).toBe('settled');
+    });
+
+    it('lending moves money without changing net worth; only the credit purchase is spending', () => {
+      const before = netWorth([cash, friend, shop], []);
+      expect(before).toBe(100_000 - 40_000);
+      expect(netWorth([cash, friend, shop], loanTxns)).toBe(before - 12_000);
+      expect(summarize(loanTxns, monthPeriod('2026-12-03')).expense).toBe(12_000);
+    });
+
+    it('totals what is owed each way', () => {
+      expect(loanTotals([150_000, -22_000, 0, 5_000])).toEqual({ owedToYou: 155_000, youOwe: 22_000, net: 133_000, open: 3 });
+      expect(loanOpening(-500, 'owes_you')).toBe(500);
+    });
   });
 
   it('budget states', () => {
