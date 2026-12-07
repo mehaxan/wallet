@@ -1,10 +1,10 @@
 name: Deploy
 
-# One environment: production deploys from release tags (v*) cut by release-please,
-# or by hand from the Actions tab.
+# One environment: production. Release calls this when release-please cuts a tag (a tag
+# pushed with GITHUB_TOKEN does not trigger other workflows, so `push: tags` would never
+# fire). Run it by hand from the Actions tab to redeploy or roll back to a tag.
 on:
-  push:
-    tags: ['v*']
+  workflow_call:
   workflow_dispatch:
 
 permissions:

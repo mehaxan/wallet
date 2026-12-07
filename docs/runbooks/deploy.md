@@ -3,7 +3,7 @@
 One Docker image (see `Dockerfile`) serves the API and the built web app on one origin. Railway runs it with
 `railway.json` (health check `/api/health`).
 
-There is one environment, `production`. It deploys from release tags `v*` created by release-please (or by
+There is one environment, `production`. It deploys when release-please cuts a release tag `v*` (or by
 hand from **Actions › Deploy › Run workflow**). It has its own Postgres with nightly encrypted backups.
 Merging to `main` does not deploy; test locally first (`pnpm nx serve api`, `pnpm nx serve web`, the e2e smoke test).
 
@@ -21,7 +21,9 @@ Merging to `main` does not deploy; test locally first (`pnpm nx serve api`, `pnp
 ## Releasing
 
 Merging to `main` updates the release-please pull request. Merging that PR bumps `package.json`, writes
-`CHANGELOG.md` and tags `vX.Y.Z`; the tag deploys production. The version and commit show in
+`CHANGELOG.md` and tags `vX.Y.Z`; the Release workflow then calls Deploy for production (a tag pushed with
+`GITHUB_TOKEN` cannot trigger a workflow itself). release-please needs **Settings › Actions › General ›
+Allow GitHub Actions to create and approve pull requests** turned on. The version and commit show in
 **More › About** and at `/api/health`.
 
 To force old clients to reload after a breaking API change, set `MIN_CLIENT_VERSION` to the new version.
