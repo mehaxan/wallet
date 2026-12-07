@@ -1,8 +1,7 @@
 name: Deploy
 
-# One environment: production. Release calls this when release-please cuts a tag (a tag
-# pushed with GITHUB_TOKEN does not trigger other workflows, so `push: tags` would never
-# fire). Run it by hand from the Actions tab to redeploy or roll back to a tag.
+# One environment: production. CI calls this after every push to main passes its checks.
+# Run it by hand from the Actions tab to redeploy, or pick an older commit/branch to roll back.
 on:
   workflow_call:
   workflow_dispatch:
