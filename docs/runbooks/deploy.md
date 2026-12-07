@@ -3,9 +3,9 @@
 One Docker image (see `Dockerfile`) serves the API and the built web app on one origin. Railway runs it with
 `railway.json` (health check `/api/health`).
 
-There is one environment, `production`. It deploys from release tags `v*` created by release-please (or by
-hand from **Actions › Deploy › Run workflow**). It has its own Postgres with nightly encrypted backups.
-Merging to `main` does not deploy; test locally first (`pnpm nx serve api`, `pnpm nx serve web`, the e2e smoke test).
+There is one environment, `production`. Every push to `main` deploys it once CI passes (or by hand from
+**Actions › Deploy › Run workflow**). It has its own Postgres with nightly encrypted backups. Test locally
+before merging (`pnpm nx serve api`, `pnpm nx serve web`, the e2e smoke test).
 
 ## One-time Railway setup
 
@@ -20,16 +20,15 @@ Merging to `main` does not deploy; test locally first (`pnpm nx serve api`, `pnp
 
 ## Releasing
 
-Merging to `main` updates the release-please pull request. Merging that PR bumps `package.json`, writes
-`CHANGELOG.md` and tags `vX.Y.Z`; the tag deploys production. The version and commit show in
-**More › About** and at `/api/health`.
+Merge to `main`. CI runs lint, typecheck, tests and build, then calls Deploy, which uploads to Railway and
+waits for `/api/health`. The build's commit SHA shows in **More › About** and at `/api/health`.
 
-To force old clients to reload after a breaking API change, set `MIN_CLIENT_VERSION` to the new version.
+The version in `package.json` only changes when bumped by hand. To force old clients to reload after a
+breaking API change, bump it and set `MIN_CLIENT_VERSION` to the new version.
 
 ## Rolling back
 
-Redeploy the previous tag: **Actions › Deploy › Run workflow** on the old tag, or use
-Railway's rollback on the service. Migrations only move forward, so a rollback across a migration needs a
+Revert the commit on `main` (it deploys like any other), or use Railway's rollback on the service. Migrations only move forward, so a rollback across a migration needs a
 restore (see [restore.md](restore.md)).
 
 ## Performance check

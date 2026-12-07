@@ -19,11 +19,11 @@ See [docs/plan.md](docs/plan.md) for the issue map and [docs/srs.md](docs/srs.md
 
 ## Stack
 
-Nx monorepo: Angular PWA (`apps/web`), NestJS API (`apps/api`), shared types and money/date helpers (`libs/shared`), Postgres, deployed to Railway (one production environment, deployed from release tags). The design system lives in [`design/system`](design/system/README.md).
+Nx monorepo: Angular PWA (`apps/web`), NestJS API (`apps/api`), shared types and money/date helpers (`libs/shared`), Postgres, deployed to Railway (one production environment, deployed on every push to `main` that passes CI). The design system lives in [`design/system`](design/system/README.md).
 
 ## Versioning
 
-[Semantic Versioning](https://semver.org), produced by [release-please](https://github.com/googleapis/release-please) from [Conventional Commits](https://www.conventionalcommits.org). Pull request titles must follow it (`feat(web): …`, `fix(api): …`), since squash merges use the title as the commit message. The running version and build SHA show in **More › About**, on the sign-in footer and at `/api/health`.
+Commits follow [Conventional Commits](https://www.conventionalcommits.org). Pull request titles must follow it (`feat(web): …`, `fix(api): …`), since squash merges use the title as the commit message. The running build SHA shows in **More › About**, on the sign-in footer and at `/api/health`.
 
 ## Run it locally
 

@@ -49,6 +49,7 @@ E2E_SETUP_TOKEN=e2e-token pnpm exec playwright test
 ## Commits and versions
 
 Conventional Commits (`feat(web): …`, `fix(api): …`); PR titles are checked because squash merges use them.
-release-please turns them into SemVer releases; the version is stamped into both apps by
-`tools/stamp-version.mjs` and shown in More › About, the sign-in footer and `/api/health`.
+Every push to `main` that passes CI deploys production; there are no release tags. The `package.json`
+version (bumped by hand) and the commit SHA are stamped into both apps by `tools/stamp-version.mjs` and
+shown in More › About, the sign-in footer and `/api/health`.
 Upgrade Angular/Nx with `nx migrate` / `ng update`, never by editing version strings.

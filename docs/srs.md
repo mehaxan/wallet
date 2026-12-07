@@ -71,9 +71,9 @@ D1 to D23 came from the requirements and design work; D24 to D38 came from the g
 | D22 | Every category has its own items and its own fields (for example Transport: from, to, fare per person, people paid for), all set up in the app without code; Add entry works like a cart that saves several lines at once; optional why, occasion and note on each line | Decided |
 | D23 | Build the cart, items and category fields first (set up in Onboarding, used in Recording), since they are how every entry is made; price-trend screens stay in Later (replaces D19) | Decided |
 | D24 | Three build phases replace P1 to P5: Onboarding (v0.1.0), Recording (v0.2.0), Reporting (v1.0.0), plus an unscheduled Later milestone (section 8) | Decided |
-| D25 | Semantic versioning with Conventional Commits and release-please; the version and build SHA show in More › About and on the sign-in footer, the API reports its version at /api/health, and the installed app offers "New version available · Reload" (section 7) | Decided |
+| D25 | Conventional Commits; release-please was dropped (2026-12-07), so the version only changes when bumped by hand. The version and build SHA show in More › About and on the sign-in footer, the API reports its version at /api/health, and the installed app offers "New version available · Reload" (section 7) | Decided |
 | D26 | Nx monorepo: apps/web (Angular PWA), apps/api (NestJS), libs/shared (types, money and date helpers) | Decided |
-| D27 | One Railway environment, production, deployed from release tags. Staging was dropped (2026-12-03); changes are tested locally first | Decided |
+| D27 | One Railway environment, production, deployed on every push to main that passes CI (release tags dropped 2026-12-07). Staging was dropped (2026-12-03); changes are tested locally first | Decided |
 | D28 | No email service in v1. The first Owner is created with a one-time SETUP_TOKEN; the Member joins by an invite link shared by hand; recovery uses 10 one-time backup codes, an Owner reset of the Member, and a server command for the Owner. Passkeys stay in Later (answers Q11) | Decided |
 | D29 | Every record is visible to every household member; private records (FR-HHD-6) are dropped (answers Q3) | Decided |
 | D30 | Soft category budgets on the calendar month, with a household month-start day for salary-based months (answers Q4 and Q5) | Decided |
@@ -330,9 +330,9 @@ Clients talk only to the API; Drive receives encrypted dumps and document files.
 | Database | Postgres on Railway | Strong for money and reporting queries |
 | Files and backups | Google Drive via the Drive API, encrypted before upload | You keep a copy outside the host |
 | Auth | Email and password, TOTP, optional passkeys | Covers a two-person household |
-| CI and deploy | GitHub Actions to Railway: production on release tags (D27) | Matches how your other apps ship |
+| CI and deploy | GitHub Actions to Railway: production on every push to main (D27) | Matches how your other apps ship |
 | Repository | Public GitHub repo, Nx monorepo with apps/web, apps/api and libs/shared (D26) | One version, one CI, affected-only builds |
-| Versioning | Conventional Commits, release-please, semantic versions (D25) | Every running build can say exactly what it is |
+| Versioning | Conventional Commits; build SHA identifies each deploy (D25) | Every running build can say exactly what it is |
 
 **Sync approach.** The client generates each record's UUID, saves locally, and sends it with an idempotency key. The server stores it, then pushes the change to the household's other connected devices. After a gap, a device asks for everything changed since its last sync point. This keeps the offline queue simple and avoids a full local database.
 

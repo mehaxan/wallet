@@ -1,10 +1,9 @@
 name: Deploy
 
-# One environment: production deploys from release tags (v*) cut by release-please,
-# or by hand from the Actions tab.
+# One environment: production. CI calls this after every push to main passes its checks.
+# Run it by hand from the Actions tab to redeploy, or pick an older commit/branch to roll back.
 on:
-  push:
-    tags: ['v*']
+  workflow_call:
   workflow_dispatch:
 
 permissions:
